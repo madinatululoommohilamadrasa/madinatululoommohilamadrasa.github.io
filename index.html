@@ -13,6 +13,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1820;--surface:#12232e;--ink:#e6eff4;--muted:#9ab0bc;--green:#5db4e3;--green-d:#0d3d5a;--on-brand:#04202f;--brass:#8fd0f2;--on-brass:#04202f;--line:#223a49;--soft:#16303f;--bad:#ef8a80;--ok:#6fd0a0;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0c1820;--surface:#12232e;--ink:#e6eff4;--muted:#9ab0bc;--green:#5db4e3;--green-d:#0d3d5a;--on-brand:#04202f;--brass:#8fd0f2;--on-brass:#04202f;--line:#223a49;--soft:#16303f;--bad:#ef8a80;--ok:#6fd0a0;color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Hind Siliguri",system-ui,sans-serif}
 h1,h2,h3,h4{font-family:inherit;font-weight:700;line-height:1.35;margin:0 0 .5em;text-wrap:balance}
 h2{font-size:1.7rem;color:var(--green)} h3{font-size:1.15rem}
@@ -87,6 +88,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .admin-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 footer{background:var(--green-d);color:#d6e3da;padding:28px 0;font-size:.92rem}
 footer a{color:#f2d98e}
+.f-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.f-cta a{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-size:.9rem;font-weight:500}
+.f-cta a:hover{background:var(--green);border-color:var(--green);color:#fff}
 </style>
 </head>
 <body>
@@ -96,44 +100,49 @@ footer a{color:#f2d98e}
   <nav aria-label="প্রধান মেনু" id="nav">
     <a href="#home" data-p="home">হোম</a><a href="#about" data-p="about">পরিচিতি</a><a href="#classes" data-p="classes">বিভাগ</a><a href="#teachers" data-p="teachers">শিক্ষক-শিক্ষিকা</a>
     <a href="#admission" data-p="admission">ভর্তি</a><a href="#results" data-p="results">ফলাফল</a><a href="#notice" data-p="notice">নোটিশ</a>
-    <a href="#contact" data-p="contact">যোগাযোগ</a><a href="#donate" data-p="donate" class="don">দান করুন</a><a href="#admin" data-p="admin">পরিচালনা</a>
+    <a href="#contact" data-p="contact">যোগাযোগ</a><a href="#donate" data-p="donate" class="don">দান করুন</a><a href="#admin" data-p="admin" id="navAdmin" hidden>পরিচালনা</a>
   </nav>
 </div></header>
 
 <main class="wrap" id="app"></main>
 
-<footer><div class="wrap" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><img src="logo.png" alt="" width="64" height="69" style="background:#fff;border-radius:10px"><div>
+<footer><div class="wrap" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap"><img src="logo.png" alt="" width="64" height="69" style="background:#fff;border-radius:10px"><div>
   <b style="color:#fff">জামেয়া মদিনাতুল উলুম মহিলা মাদ্রাসা</b> · হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেট<br>
-  মুহতামিম: ০১৭৪৭-২৭৩৮৩৫ · ইমেইল: এখানে যোগ হবে · অফিস সময়: শনি–বৃহস্পতি, সকাল ৮টা–দুপুর ২টা
+  মুহতামিম: ০১৭৪৭-২৭৩৮৩৫ · ক্লাসের সময়: শনি–বৃহস্পতি, সকাল ১০টা–বিকাল ৩:৩০ পর্যন্ত
+  <div class="f-cta" aria-label="দ্রুত যোগাযোগ">
+    <a href="https://wa.me/8801747273835" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a>
+    <!-- নিচে আপনার আসল ফেসবুক পেজের লিংক ও ইমেইল বসান -->
+    <a href="https://www.facebook.com/" target="_blank" rel="noopener">ফেসবুক পেজ</a>
+    <a href="mailto:example@gmail.com">ইমেইল</a>
+  </div>
 </div></div></footer>
 
-<!-- Firebase Compat SDKs -->
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-analytics-compat.js"></script>
 
 <script>
 (function(){
 "use strict";
 
-/* =========================================================
-   ধাপ ১: নিচে আপনার Firebase Console থেকে পাওয়া Config বসান
-   ========================================================= */
 var firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyCqpfspvqiNS81N7VU_GE--WL7Kkius0oc",
+  authDomain: "united-embassy-450414-p6.firebaseapp.com",
+  projectId: "united-embassy-450414-p6",
+  storageBucket: "united-embassy-450414-p6.firebasestorage.app",
+  messagingSenderId: "581095888980",
+  appId: "1:581095888980:web:5e0bab20b34207ad9335c1",
+  measurementId: "G-KGF9M0HXXB"
 };
 
-var fbReady = Boolean(firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY" && typeof firebase !== "undefined");
+var fbReady = Boolean(firebaseConfig.apiKey && typeof firebase !== "undefined");
 var auth = null, db = null, currentUser = null;
 if(fbReady){
   firebase.initializeApp(firebaseConfig);
   auth = firebase.auth();
   db = firebase.firestore();
+  try{if(location.protocol!=="file:" && firebase.analytics) firebase.analytics()}catch(e){}
 }
 
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -142,10 +151,7 @@ function bn(n){return String(n).replace(/\d/g,function(d){return D[d]})}
 function en(s){return String(s).replace(/[০-৯]/g,function(d){return D.indexOf(d)})}
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":String(s);return d.innerHTML}
 function today(){return new Date().toLocaleDateString("bn-BD",{year:"numeric",month:"long",day:"numeric"})}
-function load(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
-function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
-/* ---------- প্রাথমিক কাঠামো ---------- */
 var CLS0=["নূরানী","ইবতিদাইয়্যাহ","মুতাওয়াসসিতাহ","সানাবিয়্যাহ আম্মাহ","সানাবিয়্যাহ খাসসাহ","ফযীলত (মিশকাত জামাত)"];
 var SUBJ_D={"নূরানী":"কুরআন তিলাওয়াত:100,দুআ ও মাসায়িল:100,বাংলা:100,গণিত:100","ইবতিদাইয়্যাহ":"কুরআন ও তাজবীদ:100,আরবি:100,বাংলা:100,গণিত:100,দ্বীনিয়্যাত:100","মুতাওয়াসসিতাহ":"আরবি ভাষা:100,নাহু:100,ফিকহ:100,বাংলা:100","সানাবিয়্যাহ আম্মাহ":"নাহু:100,সরফ:100,ফিকহ:100,আরবি সাহিত্য:100,বাংলা:100","সানাবিয়্যাহ খাসসাহ":"তাফসীর:100,হাদীস:100,ফিকহ:100,আরবি সাহিত্য:100","ফযীলত (মিশকাত জামাত)":"মিশকাত শরীফ:100,উসূলুল হাদীস:100,ফিকহ:100,আরবি সাহিত্য:100"};
 function parseSubj(t){return String(t||"").split(/[,،]/).map(function(x){return x.trim()}).filter(Boolean).map(function(x){var p=x.split(":");var f=parseInt(en(p[1]||"100"),10);return{n:p[0].trim(),f:f>0?f:100}})}
@@ -155,35 +161,12 @@ var EXAMS=["বার্ষিক পরীক্ষা ২০২৬","দ্ব
 function rkey(e,c,r){return e+"|"+c+"|"+r}
 function resDocId(e,c,r){return "r_"+encodeURIComponent(e+"|"+c+"|"+r)}
 
-var CLASSES=fbReady?CLS0.slice():load("m_classes",CLS0.slice());
+var CLASSES=CLS0.slice();
 var SUBJ={};
-if(fbReady){CLASSES.forEach(function(c){SUBJ[c]=parseSubj(SUBJ_D[c]||"")})}
-else{
-  SUBJ=load("m_subj",null);
-  if(!SUBJ){SUBJ={};CLASSES.forEach(function(c){SUBJ[c]=parseSubj(SUBJ_D[c]||"")})}
-  else{
-    CLASSES.forEach(function(c){
-      if(!SUBJ[c])SUBJ[c]=[];
-      else SUBJ[c]=SUBJ[c].map(function(x){return Array.isArray(x)?{n:x[0],f:x[1]}:x});
-    });
-  }
-}
+CLASSES.forEach(function(c){SUBJ[c]=parseSubj(SUBJ_D[c]||"")});
+var STU=[], RES={}, PUB={}, notices=[], apps=[], attLog=[], msgs=[], donations=[];
+var teach=(function(){var a=[],i;for(i=1;i<=5;i++)a.push({g:"শিক্ষিকা",n:"",r:"পদবি যোগ হবে",s:""});for(i=1;i<=7;i++)a.push({g:"শিক্ষক",n:"",r:"পদবি যোগ হবে",s:""});return a})();
 
-var STU=fbReady?[]:load("m_stu",[]);
-var RES=fbReady?{}:load("m_res",{});
-var PUB=fbReady?{}:load("m_pub",{});
-var notices=fbReady?[]:load("m_notices",[
-  {t:"শীতকালীন ছুটির ঘোষণা",b:"আগামী বৃহস্পতিবার থেকে সাত দিন মাদ্রাসা বন্ধ থাকবে। ছুটির পর রবিবার যথারীতি ক্লাস শুরু হবে।",to:"সব শ্রেণি",d:"৩ ডিসেম্বর ২০২৬"},
-  {t:"বার্ষিক পরীক্ষার সময়সূচি প্রকাশিত",b:"পরীক্ষা শুরু হবে সকাল ৯টায়। প্রবেশপত্র অফিস থেকে সংগ্রহ করুন।",to:"সব শ্রেণি",d:"১ ডিসেম্বর ২০২৬"}
-]);
-var apps=fbReady?[]:load("m_apps",[]);
-var attLog=fbReady?[]:load("m_att",[]);
-var msgs=fbReady?[]:load("m_msgs",[]);
-var donations=fbReady?[]:load("m_don",[]);
-var defaultTeach=(function(){var a=[],i;for(i=1;i<=5;i++)a.push({g:"শিক্ষিকা",n:"",r:"পদবি যোগ হবে",s:""});for(i=1;i<=7;i++)a.push({g:"শিক্ষক",n:"",r:"পদবি যোগ হবে",s:""});return a})();
-var teach=fbReady?defaultTeach.slice():load("m_teach",defaultTeach);
-
-/* ---------- পেজ তৈরি ---------- */
 function put(id,html){var s=document.createElement("section");s.className="page";s.id="p-"+id;s.innerHTML=html;$("#app").appendChild(s)}
 
 put("home",'<div style="margin:-32px -18px 28px"><div class="hero"><div class="wrap in"><img src="logo.png" alt="জামেয়া মদিনাতুল উলুম মহিলা মাদ্রাসার লোগো"><div class="tx"><h1>জামেয়া মদিনাতুল উলুম মহিলা মাদ্রাসা</h1><p class="addr">হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেট</p><p>আদর্শ দ্বীনি ও নৈতিক শিক্ষার সমন্বয়ে গড়ে উঠুক আলোকিত প্রজন্ম। জ্ঞান, আমল ও চরিত্র গঠনের প্রত্যয়ে আমাদের পথচলা।</p><div class="btns"><a class="btn" href="#admission">অনলাইনে ভর্তি</a><a class="btn ghost" href="#results">ফলাফল দেখুন</a><a class="btn ghost" href="#donate">দান করুন</a></div></div></div></div></div>'+
@@ -193,7 +176,7 @@ put("home",'<div style="margin:-32px -18px 28px"><div class="hero"><div class="w
 
 put("about",'<h2>মাদ্রাসা পরিচিতি</h2><div class="grid"><div class="card"><h3>ইতিহাস</h3><p>মাদ্রাসাটি ২০১৬ খ্রিষ্টাব্দ (১৪৩৭ হিজরি) সালে হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেটে প্রতিষ্ঠিত হয়। প্রতিষ্ঠাতা ও শুরুর গল্প এখানে যোগ হবে।</p></div><div class="card"><h3>লক্ষ্য ও উদ্দেশ্য</h3><ul class="tick"><li>আদর্শ দ্বীনি ও নৈতিক শিক্ষার সমন্বয়</li><li>চরিত্র গঠন ও পর্দার পরিবেশ</li><li>দক্ষ মহিলা আলিমা তৈরি</li></ul></div><div class="card"><h3>আমাদের ব্যবস্থা</h3><ul class="tick"><li>শুধু মহিলা শিক্ষিকা ও ছাত্রী</li><li>অনাবাসিক (দিবা) ব্যবস্থা, বোর্ডিং এখনো নেই</li><li>নিরাপদ ও পর্দাসম্মত ভবন</li><li>জ্ঞান, আমল ও চরিত্র গঠনে গুরুত্ব</li></ul></div><div class="card"><h3>অনুমোদন</h3><p>বেফাক বোর্ডের অধীনে নিবন্ধিত। মারকায কোড: <b>B00004375</b>। সর্বোচ্চ মারহালা: ফযীলত (দরসিয়াত স্তর)।</p><h3 style="margin-top:14px">মুহতামিম (প্রতিষ্ঠাতা পরিচালক)</h3><p>মোবাইল: <b>০১৭৪৭-২৭৩৮৩৫</b></p></div></div>');
 
-put("classes",'<h2>শিক্ষা বিভাগ</h2><div class="grid"><div class="card"><h3>নূরানী বিভাগ</h3><p>শিশু ও প্রাথমিক স্তরের ছাত্রীদের জন্য। বিশুদ্ধ তিলাওয়াত, দুআ ও মাসায়িল, বাংলা ও গণিত।</p><p class="small muted">সময়: সকাল ৮টা–দুপুর ১২টা</p></div><div class="card"><h3>কিতাব বিভাগ</h3><p>ধাপে ধাপে আরবি, তাফসীর, হাদীস ও ফিকহ। জামাতসমূহের তালিকা নিচে দেওয়া আছে।</p></div></div><h3 style="margin-top:26px">শ্রেণি/জামাত ও কিতাবসমূহ</h3><div class="card tbl"><table><thead><tr><th>শ্রেণি/জামাত</th><th>কিতাব ও বিষয়</th></tr></thead><tbody id="subjTbl"></tbody></table></div><p class="small muted">শ্রেণি ও কিতাবের নাম পরিচালনা প্যানেলের "শ্রেণি ও কিতাব" ট্যাব থেকে নিজে বদলানো যায়।</p>');
+put("classes",'<h2>শিক্ষা বিভাগ</h2><div class="grid"><div class="card"><h3>নূরানী বিভাগ</h3><p>শিশু ও প্রাথমিক স্তরের ছাত্রীদের জন্য। বিশুদ্ধ তিলাওয়াত, দুআ ও মাসায়িল, বাংলা ও গণিত।</p><p class="small muted">সময়: সকাল ১০টা–বিকাল ৩:৩০ পর্যন্ত</p></div><div class="card"><h3>কিতাব বিভাগ</h3><p>ধাপে ধাপে আরবি, তাফসীর, হাদীস ও ফিকহ। জামাতসমূহের তালিকা নিচে দেওয়া আছে।</p></div></div><h3 style="margin-top:26px">শ্রেণি/জামাত ও কিতাবসমূহ</h3><div class="card tbl"><table><thead><tr><th>শ্রেণি/জামাত</th><th>কিতাব ও বিষয়</th></tr></thead><tbody id="subjTbl"></tbody></table></div>');
 
 put("admission",'<h2>অনলাইন ভর্তি ফরম</h2><p class="muted">মাদ্রাসা অনাবাসিক। অভিভাবক সব তথ্য দিয়ে আবেদন করুন। আবেদন নম্বর দিয়ে পরে অবস্থা দেখা যাবে।</p>'+
 '<form class="f card" id="admForm"><div><label for="a_name">ছাত্রীর নাম *</label><input id="a_name" required></div><div><label for="a_dob">জন্ম তারিখ *</label><input id="a_dob" type="date" required></div>'+
@@ -208,10 +191,10 @@ put("results",'<h2>পরীক্ষার ফলাফল</h2><p class="muted"
 
 put("notice",'<h2>নোটিশ বোর্ড</h2><div id="allNotices"></div>');
 
-put("teachers",'<h2>শিক্ষক-শিক্ষিকা</h2><p class="muted">নাম ও পদবি পরিচালনা প্যানেল থেকে যোগ ও পরিবর্তন করা যাবে।</p><h3>শিক্ষিকাবৃন্দ</h3><div class="grid" id="tcF"></div><h3 style="margin-top:26px">শিক্ষকবৃন্দ</h3><div class="grid" id="tcM"></div>');
+put("teachers",'<h2>শিক্ষক-শিক্ষিকা</h2><h3>শিক্ষিকাবৃন্দ</h3><div class="grid" id="tcF"></div><h3 style="margin-top:26px">শিক্ষকবৃন্দ</h3><div class="grid" id="tcM"></div>');
 
 put("contact",'<h2>অভিভাবকের সঙ্গে যোগাযোগ</h2><div class="grid"><div><form class="f card" id="conForm" style="grid-template-columns:1fr"><div><label for="c_name">অভিভাবকের নাম *</label><input id="c_name" required></div><div><label for="c_stu">ছাত্রীর নাম ও শ্রেণি</label><input id="c_stu"></div><div><label for="c_phone">মোবাইল *</label><input id="c_phone" inputmode="numeric" required></div><div><label for="c_to">কার কাছে?</label><select id="c_to"><option>অফিস</option><option>শ্রেণি শিক্ষিকা</option><option>মুহতামিমা</option><option>হিসাব বিভাগ</option></select></div><div><label for="c_msg">বার্তা *</label><textarea id="c_msg" required></textarea></div><button class="btn" type="submit" id="conBtn">বার্তা পাঠান</button></form><div id="conOut"></div></div>'+
-'<div class="card"><h3>সরাসরি যোগাযোগ</h3><p>মুহতামিম (প্রতিষ্ঠাতা পরিচালক):<br><b>০১৭৪৭-২৭৩৮৩৫</b><br>ইমেইল: এখানে যোগ হবে</p><p>ঠিকানা: হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেট</p><p class="small muted">এখানে গুগল ম্যাপের লিংক ও ফেসবুক পেজের লিংক বসবে।</p></div></div>');
+'<div class="card"><h3>সরাসরি যোগাযোগ</h3><p>মুহতামিম (প্রতিষ্ঠাতা পরিচালক):<br><b>০১৭৪৭-২৭৩৮৩৫</b></p><p>ঠিকানা: হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেট</p><p class="small muted">ক্লাসের সময়: শনি–বৃহস্পতি, সকাল ১০টা–বিকাল ৩:৩০ পর্যন্ত</p></div></div>');
 
 put("donate",'<h2>দান ও সদকা</h2><p class="muted">আপনার দান মাদ্রাসার ছাত্রীদের শিক্ষা, ভবন ও এতিম ছাত্রীদের সহায়তায় ব্যবহৃত হবে। আল্লাহ কবুল করুন।</p>'+
 '<div class="grid"><div class="card"><h3>দানের খাত</h3><div class="chips" id="dFund"></div><h3 style="margin-top:18px">পরিমাণ (টাকা)</h3><div class="chips" id="dAmt"></div><div style="margin-top:12px"><label for="d_amt">অন্য পরিমাণ</label><input id="d_amt" inputmode="numeric" placeholder="যেমন: ১০০০"></div></div>'+
@@ -220,7 +203,6 @@ put("donate",'<h2>দান ও সদকা</h2><p class="muted">আপনা�
 
 put("admin",'<h2>পরিচালনা প্যানেল</h2><div id="adminHost"></div>');
 
-/* ---------- রাউটার ---------- */
 function route(){
   var h=(location.hash||"#home").slice(1); if(!$("#p-"+h)) h="home";
   $$(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});
@@ -229,7 +211,6 @@ function route(){
 }
 window.addEventListener("hashchange",route);
 
-/* ---------- সাধারণ অংশ রেন্ডার ---------- */
 function noteHtml(n){return '<div class="note-item"><b>'+esc(n.t)+'</b><span class="tag">'+esc(n.to)+'</span><br><time>'+esc(n.d)+'</time><div>'+esc(n.b)+'</div></div>'}
 function renderNotices(){
   var h=notices.length?notices.slice(0,3).map(noteHtml).join(""):'<div class="card muted">এখনো কোনো নোটিশ প্রকাশিত হয়নি।</div>';
@@ -254,23 +235,12 @@ function refreshClasses(){
 }
 renderNotices();renderTeachers();refreshClasses();
 
-/* ---------- ডাটাবেস সংরক্ষণ হেল্পার ---------- */
-function saveCurriculum(){
-  if(fbReady && db) return db.collection("settings").doc("curriculum").set({classes:CLASSES,subjects:SUBJ});
-  save("m_classes",CLASSES);save("m_subj",SUBJ);return Promise.resolve();
-}
-function saveTeachers(){
-  if(fbReady && db) return db.collection("settings").doc("teachers").set({list:teach});
-  save("m_teach",teach);return Promise.resolve();
-}
-function savePublished(){
-  if(fbReady && db) return db.collection("settings").doc("published").set({map:PUB});
-  save("m_pub",PUB);return Promise.resolve();
-}
+function saveCurriculum(){return db.collection("settings").doc("curriculum").set({classes:CLASSES,subjects:SUBJ})}
+function saveTeachers(){return db.collection("settings").doc("teachers").set({list:teach})}
+function savePublished(){return db.collection("settings").doc("published").set({map:PUB})}
 
-/* ---------- পাবলিক ডাটা লোড (Firebase) ---------- */
 function loadPublicFirebase(){
-  if(!fbReady || !db) return;
+  if(!db) return;
   db.collection("settings").doc("curriculum").get().then(function(doc){
     if(doc.exists && doc.data()){
       var d=doc.data();
@@ -292,49 +262,36 @@ function loadPublicFirebase(){
 }
 loadPublicFirebase();
 
-/* ---------- ভর্তি ---------- */
 $("#admForm").addEventListener("submit",function(e){e.preventDefault();
   var ph=en($("#a_phone").value).replace(/\D/g,"");
   if(!/^01\d{9}$/.test(ph)){$("#admOut").innerHTML='<div class="msg err">মোবাইল নম্বর ১১ ডিজিটের হতে হবে, যেমন ০১৭XXXXXXXX।</div>';return}
   var appNo="ADM-"+String(Math.floor(10000+Math.random()*90000));
-  var a={no:appNo,name:$("#a_name").value.trim(),dob:$("#a_dob").value,father:$("#a_father").value.trim(),mother:$("#a_mother").value.trim(),cls:$("#a_cls").value,prev:$("#a_prev").value.trim(),birth:en($("#a_birth").value).trim(),addr:$("#a_addr").value.trim(),phone:ph,st:"অপেক্ষমাণ",d:today()};
+  var a={no:appNo,name:$("#a_name").value.trim(),dob:$("#a_dob").value,father:$("#a_father").value.trim(),mother:$("#a_mother").value.trim(),cls:$("#a_cls").value,prev:$("#a_prev").value.trim(),birth:en($("#a_birth").value).trim(),addr:$("#a_addr").value.trim(),phone:ph,st:"অপেক্ষমাণ",d:today(),createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+  var stObj={no:appNo,name:a.name,cls:a.cls,st:"অপেক্ষমাণ",d:a.d};
   var form=this, btn=$("#admBtn");
-  if(fbReady && db){
-    btn.disabled=true;btn.textContent="জমা হচ্ছে...";
-    var stObj={no:appNo,name:a.name,cls:a.cls,st:"অপেক্ষমাণ",d:a.d};
-    a.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-    Promise.all([
-      db.collection("admissions").doc(appNo).set(a),
-      db.collection("admission_status").doc(appNo).set(stObj)
-    ]).then(function(){
-      form.reset();
-      $("#admOut").innerHTML='<div class="msg"><b>আবেদন জমা হয়েছে।</b><br>আপনার আবেদন নম্বর: <b>'+esc(appNo)+'</b>। এটি লিখে রাখুন।</div>';
-    }).catch(function(err){
-      $("#admOut").innerHTML='<div class="msg err">আবেদন জমা দিতে সমস্যা হয়েছে: '+esc(err.message)+'</div>';
-    }).finally(function(){btn.disabled=false;btn.textContent="আবেদন জমা দিন"});
-  }else{
-    apps.unshift(a);save("m_apps",apps);form.reset();
+  btn.disabled=true;btn.textContent="জমা হচ্ছে...";
+  Promise.all([
+    db.collection("admissions").doc(appNo).set(a),
+    db.collection("admission_status").doc(appNo).set(stObj)
+  ]).then(function(){
+    form.reset();
     $("#admOut").innerHTML='<div class="msg"><b>আবেদন জমা হয়েছে।</b><br>আপনার আবেদন নম্বর: <b>'+esc(appNo)+'</b>। এটি লিখে রাখুন।</div>';
-  }
+  }).catch(function(err){
+    $("#admOut").innerHTML='<div class="msg err">আবেদন জমা দিতে সমস্যা হয়েছে: '+esc(err.message)+'</div>';
+  }).finally(function(){btn.disabled=false;btn.textContent="আবেদন জমা দিন"});
 });
 
 $("#chkBtn").addEventListener("click",function(){
   var v=$("#chk").value.trim().toUpperCase();
   if(!v)return;
-  if(fbReady && db){
-    $("#chkOut").innerHTML='<div class="msg">খোঁজা হচ্ছে...</div>';
-    db.collection("admission_status").doc(v).get().then(function(doc){
-      if(!doc.exists){$("#chkOut").innerHTML='<div class="msg err">এই নম্বরে কোনো আবেদন পাওয়া যায়নি।</div>';return}
-      var a=doc.data();
-      $("#chkOut").innerHTML='<div class="msg">'+esc(a.name)+' · '+esc(a.cls)+'<br>অবস্থা: <b>'+esc(a.st)+'</b></div>';
-    }).catch(function(){$("#chkOut").innerHTML='<div class="msg err">এই নম্বরে কোনো আবেদন পাওয়া যায়নি।</div>'});
-  }else{
-    var a=apps.filter(function(x){return x.no===v})[0];
-    $("#chkOut").innerHTML=a?'<div class="msg">'+esc(a.name)+' · '+esc(a.cls)+'<br>অবস্থা: <b>'+esc(a.st)+'</b></div>':'<div class="msg err">এই নম্বরে কোনো আবেদন পাওয়া যায়নি।</div>';
-  }
+  $("#chkOut").innerHTML='<div class="msg">খোঁজা হচ্ছে...</div>';
+  db.collection("admission_status").doc(v).get().then(function(doc){
+    if(!doc.exists){$("#chkOut").innerHTML='<div class="msg err">এই নম্বরে কোনো আবেদন পাওয়া যায়নি।</div>';return}
+    var a=doc.data();
+    $("#chkOut").innerHTML='<div class="msg">'+esc(a.name)+' · '+esc(a.cls)+'<br>অবস্থা: <b>'+esc(a.st)+'</b></div>';
+  }).catch(function(){$("#chkOut").innerHTML='<div class="msg err">এই নম্বরে কোনো আবেদন পাওয়া যায়নি।</div>'});
 });
 
-/* ---------- ফলাফল ---------- */
 function renderMarksheet(ex,cls,roll,stuName,rd){
   var sj=SUBJ[cls]||[];
   var tot=0,full=0,rows=sj.map(function(sb){
@@ -349,44 +306,30 @@ function renderMarksheet(ex,cls,roll,stuName,rd){
 $("#resForm").addEventListener("submit",function(e){e.preventDefault();
   var roll=parseInt(en($("#r_roll").value),10),cls=$("#r_cls").value,ex=$("#r_exam").value;
   if(!(roll>0)){$("#resOut").innerHTML='<div class="msg err">সঠিক রোল নম্বর লিখুন।</div>';return}
-  if(fbReady && db){
-    var btn=$("#resBtn");btn.disabled=true;btn.textContent="খোঁজা হচ্ছে...";
-    db.collection("results").doc(resDocId(ex,cls,roll)).get().then(function(doc){
-      if(!doc.exists || !doc.data().published){
-        $("#resOut").innerHTML='<div class="msg err">এই পরীক্ষা, শ্রেণি ও রোলের ফলাফল পাওয়া যায়নি, অথবা এখনো প্রকাশিত হয়নি।</div>';return;
-      }
-      var d=doc.data();
-      renderMarksheet(ex,cls,roll,d.studentName||"—",d.marks||{});
-    }).catch(function(){
-      $("#resOut").innerHTML='<div class="msg err">এই পরীক্ষা, শ্রেণি ও রোলের ফলাফল পাওয়া যায়নি, অথবা এখনো প্রকাশিত হয়নি।</div>';
-    }).finally(function(){btn.disabled=false;btn.textContent="ফলাফল দেখুন"});
-  }else{
-    var st=STU.filter(function(x){return x.roll===roll&&x.cls===cls})[0],rd=st&&RES[rkey(ex,cls,roll)];
-    if(!st||!rd||!PUB[ex+"|"+cls]){$("#resOut").innerHTML='<div class="msg err">এই পরীক্ষা, শ্রেণি ও রোলের ফলাফল পাওয়া যায়নি, অথবা এখনো প্রকাশিত হয়নি।</div>';return}
-    renderMarksheet(ex,cls,roll,st.name,rd);
-  }
+  var btn=$("#resBtn");btn.disabled=true;btn.textContent="খোঁজা হচ্ছে...";
+  db.collection("results").doc(resDocId(ex,cls,roll)).get().then(function(doc){
+    if(!doc.exists || !doc.data().published){
+      $("#resOut").innerHTML='<div class="msg err">এই পরীক্ষা, শ্রেণি ও রোলের ফলাফল পাওয়া যায়নি, অথবা এখনো প্রকাশিত হয়নি।</div>';return;
+    }
+    var d=doc.data();
+    renderMarksheet(ex,cls,roll,d.studentName||"—",d.marks||{});
+  }).catch(function(){
+    $("#resOut").innerHTML='<div class="msg err">এই পরীক্ষা, শ্রেণি ও রোলের ফলাফল পাওয়া যায়নি, অথবা এখনো প্রকাশিত হয়নি।</div>';
+  }).finally(function(){btn.disabled=false;btn.textContent="ফলাফল দেখুন"});
 });
 
-/* ---------- যোগাযোগ ---------- */
 $("#conForm").addEventListener("submit",function(e){e.preventDefault();
-  var m={n:$("#c_name").value.trim(),stu:$("#c_stu").value.trim(),p:en($("#c_phone").value).trim(),to:$("#c_to").value,m:$("#c_msg").value.trim(),d:today()};
+  var m={n:$("#c_name").value.trim(),stu:$("#c_stu").value.trim(),p:en($("#c_phone").value).trim(),to:$("#c_to").value,m:$("#c_msg").value.trim(),d:today(),createdAt:firebase.firestore.FieldValue.serverTimestamp()};
   var form=this,btn=$("#conBtn");
-  if(fbReady && db){
-    btn.disabled=true;btn.textContent="পাঠানো হচ্ছে...";
-    m.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-    db.collection("contacts").add(m).then(function(){
-      form.reset();
-      $("#conOut").innerHTML='<div class="msg"><b>আপনার বার্তা পাঠানো হয়েছে।</b> অফিস থেকে যোগাযোগ করা হবে।</div>';
-    }).catch(function(err){
-      $("#conOut").innerHTML='<div class="msg err">সমস্যা হয়েছে: '+esc(err.message)+'</div>';
-    }).finally(function(){btn.disabled=false;btn.textContent="বার্তা পাঠান"});
-  }else{
-    msgs.unshift(m);save("m_msgs",msgs);form.reset();
+  btn.disabled=true;btn.textContent="পাঠানো হচ্ছে...";
+  db.collection("contacts").add(m).then(function(){
+    form.reset();
     $("#conOut").innerHTML='<div class="msg"><b>আপনার বার্তা পাঠানো হয়েছে।</b> অফিস থেকে যোগাযোগ করা হবে।</div>';
-  }
+  }).catch(function(err){
+    $("#conOut").innerHTML='<div class="msg err">সমস্যা হয়েছে: '+esc(err.message)+'</div>';
+  }).finally(function(){btn.disabled=false;btn.textContent="বার্তা পাঠান"});
 });
 
-/* ---------- দান ---------- */
 function chips(id,list,cb){var el=$(id);el.innerHTML=list.map(function(x,i){return '<button type="button" class="chip'+(i===0?" on":"")+'">'+esc(x)+"</button>"}).join("");
   el.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;$$(".chip",el).forEach(function(c){c.classList.remove("on")});b.classList.add("on");if(cb)cb(b.textContent)})}
 chips("#dFund",["সাধারণ দান","যাকাত","সদকা","এতিম ছাত্রী সহায়তা","ভবন নির্মাণ"]);
@@ -395,28 +338,20 @@ $$(".cp").forEach(function(b){b.addEventListener("click",function(){var m=$("#cp
   try{navigator.clipboard.writeText(b.dataset.c).then(function(){m.textContent="নম্বর কপি হয়েছে।"},function(){m.textContent="কপি হয়নি। নম্বরটি হাতে লিখে নিন।"})}catch(x){m.textContent="কপি হয়নি। নম্বরটি হাতে লিখে নিন।"}})});
 $("#donForm").addEventListener("submit",function(e){e.preventDefault();
   var fundEl=$("#dFund .chip.on");
-  var d={fund:fundEl?fundEl.textContent:"সাধারণ দান",amt:en($("#d_amt").value).trim()||"—",name:$("#d_name").value.trim()||"নাম প্রকাশে অনিচ্ছুক",phone:en($("#d_phone").value).trim(),trx:$("#d_trx").value.trim(),d:today()};
+  var d={fund:fundEl?fundEl.textContent:"সাধারণ দান",amt:en($("#d_amt").value).trim()||"—",name:$("#d_name").value.trim()||"নাম প্রকাশে অনিচ্ছুক",phone:en($("#d_phone").value).trim(),trx:$("#d_trx").value.trim(),d:today(),createdAt:firebase.firestore.FieldValue.serverTimestamp()};
   var form=this,btn=$("#donBtn");
-  if(fbReady && db){
-    btn.disabled=true;btn.textContent="জমা হচ্ছে...";
-    d.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-    db.collection("donations").add(d).then(function(){
-      form.reset();
-      $("#donOut").innerHTML='<div class="msg"><b>জাযাকাল্লাহু খাইরান।</b> লেনদেন আইডি জমা হয়েছে। অফিস মিলিয়ে রশিদ দেবে।</div>';
-    }).catch(function(err){
-      $("#donOut").innerHTML='<div class="msg err">জমা দিতে সমস্যা হয়েছে: '+esc(err.message)+'</div>';
-    }).finally(function(){btn.disabled=false;btn.textContent="তথ্য জমা দিন"});
-  }else{
-    donations.unshift(d);save("m_don",donations);form.reset();
-    $("#donOut").innerHTML='<div class="msg"><b>জাযাকাল্লাহু খাইরান।</b> লেনদেন আইডি পাওয়া গেছে। অফিস মিলিয়ে রশিদ পাঠাবে।</div>';
-  }
+  btn.disabled=true;btn.textContent="জমা হচ্ছে...";
+  db.collection("donations").add(d).then(function(){
+    form.reset();
+    $("#donOut").innerHTML='<div class="msg"><b>জাযাকাল্লাহু খাইরান।</b> লেনদেন আইডি জমা হয়েছে। অফিস মিলিয়ে রশিদ দেবে।</div>';
+  }).catch(function(err){
+    $("#donOut").innerHTML='<div class="msg err">জমা দিতে সমস্যা হয়েছে: '+esc(err.message)+'</div>';
+  }).finally(function(){btn.disabled=false;btn.textContent="তথ্য জমা দিন"});
 });
 
-/* ---------- পরিচালনা (এডমিন লগইন ও ডাটাবেস) ---------- */
 var tab="att";
 
 function loadAdminFirebaseData(){
-  if(!fbReady || !db || !currentUser) return Promise.resolve();
   return Promise.all([
     db.collection("settings").doc("curriculum").get().then(function(doc){
       if(!doc.exists) return saveCurriculum();
@@ -464,7 +399,7 @@ function loadAdminFirebaseData(){
 
 function renderAdminShell(){
   var host=$("#adminHost");
-  if(fbReady && !currentUser){
+  if(!currentUser){
     host.innerHTML='<div class="card" style="max-width:440px"><h3>এডমিন লগইন</h3><p class="small muted">পরিচালনা প্যানেলে প্রবেশ করতে মাদ্রাসার অনুমোদিত ইমেইল ও পাসওয়ার্ড দিন।</p>'+
     '<form id="loginForm" style="display:grid;gap:12px"><div><label for="l_em">ইমেইল *</label><input id="l_em" type="email" required autocomplete="username"></div><div><label for="l_pw">পাসওয়ার্ড *</label><input id="l_pw" type="password" required autocomplete="current-password"></div><button class="btn" type="submit" id="l_btn">লগইন করুন</button></form><div id="loginMsg"></div></div>';
     $("#loginForm").addEventListener("submit",function(e){e.preventDefault();
@@ -478,17 +413,10 @@ function renderAdminShell(){
     return;
   }
 
-  var noticeBar="";
-  if(!fbReady){
-    noticeBar='<div class="msg err"><b>Firebase এখনো যুক্ত করা হয়নি:</b> index.html ফাইলের ভেতরে <code>firebaseConfig</code> অংশে আপনার প্রজেক্টের তথ্য বসান। এখন তথ্যগুলো শুধু এই ব্রাউজারে থাকছে।</div>';
-  }
-
-  host.innerHTML=noticeBar+'<div class="admin-bar"><div class="small muted">'+(currentUser?'লগইন করা আছে: <b>'+esc(currentUser.email)+'</b>':'অফলাইন মোড')+'</div>'+(currentUser?'<button class="btn line" type="button" id="logoutBtn" style="padding:6px 14px">লগআউট</button>':'')+'</div>'+
+  host.innerHTML='<div class="admin-bar"><div class="small muted">লগইন করা আছে: <b>'+esc(currentUser.email)+'</b></div><button class="btn line" type="button" id="logoutBtn" style="padding:6px 14px">লগআউট</button></div>'+
   '<div class="tabs" id="aTabs"><button class="chip'+(tab==="att"?" on":"")+'" data-t="att">হাজিরা</button><button class="chip'+(tab==="cl"?" on":"")+'" data-t="cl">শ্রেণি ও কিতাব</button><button class="chip'+(tab==="st"?" on":"")+'" data-t="st">ছাত্রী</button><button class="chip'+(tab==="rs"?" on":"")+'" data-t="rs">ফলাফল এন্ট্রি</button><button class="chip'+(tab==="nt"?" on":"")+'" data-t="nt">নোটিশ</button><button class="chip'+(tab==="tc"?" on":"")+'" data-t="tc">শিক্ষক-শিক্ষিকা</button><button class="chip'+(tab==="ap"?" on":"")+'" data-t="ap">ভর্তি আবেদন</button><button class="chip'+(tab==="ms"?" on":"")+'" data-t="ms">বার্তা</button><button class="chip'+(tab==="dn"?" on":"")+'" data-t="dn">দান তথ্য</button></div><div id="aBody"></div>';
 
-  if($("#logoutBtn")){
-    $("#logoutBtn").addEventListener("click",function(){auth.signOut()});
-  }
+  $("#logoutBtn").addEventListener("click",function(){auth.signOut()});
   $("#aTabs").addEventListener("click",function(e){
     var c=e.target.closest(".chip");if(!c)return;
     tab=c.dataset.t;$$(".chip",this).forEach(function(x){x.classList.toggle("on",x===c)});
@@ -512,17 +440,14 @@ function adminView(){
     $("#hSave").addEventListener("click",function(){
       if(!cur.length)return;
       var a=cur.filter(function(x){return!x.p});
-      var entry={d:today(),c:$("#h_cls").value,p:cur.length-a.length,a:a.length,absent:a.map(function(x){return x.s.name+" ("+x.s.roll+")"})};
+      var entry={d:today(),c:$("#h_cls").value,p:cur.length-a.length,a:a.length,absent:a.map(function(x){return x.s.name+" ("+x.s.roll+")"}),createdAt:firebase.firestore.FieldValue.serverTimestamp()};
       var btn=$("#hSave");btn.disabled=true;
-      var done=function(){
+      db.collection("attendance").add(entry).then(function(){
         attLog.unshift(entry);log();
         $("#hOut").innerHTML='<div class="msg">হাজিরা সংরক্ষিত হয়েছে।'+(a.length?'<br><b>অনুপস্থিত ('+bn(a.length)+' জন):</b> '+a.map(function(x){return esc(x.s.name)+(x.s.guardian?" ("+esc(x.s.guardian)+")":"")}).join("، "):"<br>আজ সবাই উপস্থিত।")+"</div>";
-        btn.disabled=false;
-      };
-      if(fbReady && db){
-        entry.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-        db.collection("attendance").add(entry).then(done).catch(function(err){btn.disabled=false;$("#hOut").innerHTML='<div class="msg err">'+esc(err.message)+'</div>'});
-      }else{attLog.unshift(entry);save("m_att",attLog);attLog.shift();done()}
+      }).catch(function(err){
+        $("#hOut").innerHTML='<div class="msg err">'+esc(err.message)+'</div>';
+      }).finally(function(){btn.disabled=false});
     });
   }
 
@@ -535,30 +460,27 @@ function adminView(){
     $("#cForm").addEventListener("submit",function(e){e.preventDefault();var n=$("#c_n").value.trim();
       if(CLASSES.indexOf(n)>=0){cMsg("এই নামে শ্রেণি আগে থেকেই আছে।",1);return}
       CLASSES.push(n);SUBJ[n]=[];
-      saveCurriculum().then(function(){refreshClasses();$("#cForm").reset();cDraw();cMsg(esc(n)+" যোগ হয়েছে। এখন নিচে এর কিতাবের নাম লিখুন।")});
+      saveCurriculum().then(function(){refreshClasses();$("#cForm").reset();cDraw();cMsg(esc(n)+" যোগ হয়েছে। এখন নিচে এর কিতাবের নাম লিখুন।")}).catch(function(err){cMsg(esc(err.message),1)});
     });
     $("#cList").addEventListener("click",function(e){var bt=e.target.closest("button");if(!bt)return;var i=+bt.dataset.i,c=CLASSES[i],a=bt.dataset.a;
       if(a==="rn"){var nn=$("#cn"+i).value.trim();if(!nn||nn===c)return;if(CLASSES.indexOf(nn)>=0){cMsg("এই নামে শ্রেণি আগে থেকেই আছে।",1);return}
         var tasks=[];
-        STU.forEach(function(x){if(x.cls===c){x.cls=nn;if(fbReady&&db)tasks.push(db.collection("students").doc(x.id).update({cls:nn}))}});
+        STU.forEach(function(x){if(x.cls===c){x.cls=nn;tasks.push(db.collection("students").doc(x.id).update({cls:nn}))}});
         SUBJ[nn]=SUBJ[c];delete SUBJ[c];
         Object.keys(RES).forEach(function(k){var p=k.split("|");if(p[1]===c){
           var marks=RES[k];RES[p[0]+"|"+nn+"|"+p[2]]=marks;delete RES[k];
-          if(fbReady&&db){
-            var stObj=STU.filter(function(s){return s.cls===nn&&String(s.roll)===String(p[2])})[0];
-            tasks.push(db.collection("results").doc(resDocId(p[0],c,p[2])).delete());
-            tasks.push(db.collection("results").doc(resDocId(p[0],nn,p[2])).set({exam:p[0],cls:nn,roll:Number(p[2]),studentName:stObj?stObj.name:"",marks:marks,published:!!PUB[p[0]+"|"+nn]}));
-          }
+          var stObj=STU.filter(function(s){return s.cls===nn&&String(s.roll)===String(p[2])})[0];
+          tasks.push(db.collection("results").doc(resDocId(p[0],c,p[2])).delete());
+          tasks.push(db.collection("results").doc(resDocId(p[0],nn,p[2])).set({exam:p[0],cls:nn,roll:Number(p[2]),studentName:stObj?stObj.name:"",marks:marks,published:!!PUB[p[0]+"|"+nn]}));
         }});
         Object.keys(PUB).forEach(function(k){var p=k.split("|");if(p[1]===c){PUB[p[0]+"|"+nn]=PUB[k];delete PUB[k]}});
         CLASSES[i]=nn;
         Promise.all([saveCurriculum(),savePublished()].concat(tasks)).then(function(){
-          if(!fbReady){save("m_stu",STU);save("m_res",RES)}
           refreshClasses();cDraw();cMsg("নাম বদলানো হয়েছে।");
-        });
+        }).catch(function(err){cMsg(esc(err.message),1)});
       }
       else if(a==="up"||a==="dn"){var j=a==="up"?i-1:i+1;if(j<0||j>=CLASSES.length)return;var t=CLASSES[i];CLASSES[i]=CLASSES[j];CLASSES[j]=t;saveCurriculum().then(function(){refreshClasses();cDraw()})}
-      else if(a==="sv"){SUBJ[c]=parseSubj($("#cs"+i).value);saveCurriculum().then(function(){refreshClasses();cDraw();cMsg(esc(c)+" এর কিতাব সংরক্ষিত হয়েছে।")})}
+      else if(a==="sv"){SUBJ[c]=parseSubj($("#cs"+i).value);saveCurriculum().then(function(){refreshClasses();cDraw();cMsg(esc(c)+" এর কিতাব সংরক্ষিত হয়েছে।")}).catch(function(err){cMsg(esc(err.message),1)})}
       else if(a==="del"){var n=STU.filter(function(x){return x.cls===c}).length;
         if(n){cMsg(esc(c)+" শ্রেণিতে "+bn(n)+" জন ছাত্রী আছে। আগে তাদের অন্য শ্রেণিতে নিন বা মুছুন।",1);return}
         if(!bt.dataset.sure){bt.dataset.sure="1";bt.textContent="নিশ্চিত মুছুন";return}
@@ -579,16 +501,14 @@ function adminView(){
     function sRes(m,err){$("#sMsg").innerHTML=m?'<div class="msg'+(err?" err":"")+'">'+m+"</div>":""}
     function sReset(){ed=-1;$("#sForm").reset();$("#s_btn").textContent="যোগ করুন";$("#s_x").hidden=true}
     function dup(c,r,skip){return STU.some(function(x,i){return x.cls===c&&x.roll===r&&i!==skip})}
-    function moveRes(oc,or,nc,nr,newName){
+    function syncRes(oc,or,nc,nr,newName){
       var tasks=[];
       EXAMS.forEach(function(e){
         var k=rkey(e,oc,or);
         if(RES[k]){
-          var m=RES[k];RES[rkey(e,nc,nr)]=m;delete RES[k];
-          if(fbReady&&db){
-            tasks.push(db.collection("results").doc(resDocId(e,oc,or)).delete());
-            tasks.push(db.collection("results").doc(resDocId(e,nc,nr)).set({exam:e,cls:nc,roll:nr,studentName:newName,marks:m,published:!!PUB[e+"|"+nc]}));
-          }
+          var m=RES[k];
+          if(oc!==nc||or!==nr){RES[rkey(e,nc,nr)]=m;delete RES[k];tasks.push(db.collection("results").doc(resDocId(e,oc,or)).delete())}
+          tasks.push(db.collection("results").doc(resDocId(e,nc,nr)).set({exam:e,cls:nc,roll:nr,studentName:newName,marks:m,published:!!PUB[e+"|"+nc]}));
         }
       });
       return Promise.all(tasks);
@@ -601,50 +521,35 @@ function adminView(){
       var o={cls:c,roll:r,name:$("#s_n").value.trim(),guardian:en($("#s_p").value).trim()};
       if(ed>=0){
         var old=STU[ed];o.id=old.id;
-        var p=fbReady&&db?db.collection("students").doc(o.id).set(o):Promise.resolve();
-        p.then(function(){
-          return (old.roll!==r||old.cls!==c)?moveRes(old.cls,old.roll,c,r,o.name):Promise.resolve();
+        db.collection("students").doc(o.id).set(o).then(function(){
+          return (old.roll!==r||old.cls!==c||old.name!==o.name)?syncRes(old.cls,old.roll,c,r,o.name):Promise.resolve();
         }).then(function(){
-          STU[ed]=o;if(!fbReady){save("m_stu",STU);save("m_res",RES)}
-          sReset();sList();sRes("পরিবর্তন সংরক্ষিত হয়েছে।");
-        });
+          STU[ed]=o;sReset();sList();sRes("পরিবর্তন সংরক্ষিত হয়েছে।");
+        }).catch(function(err){sRes(esc(err.message),1)});
       }else{
         o.id="s"+Date.now();
-        var p2=fbReady&&db?db.collection("students").doc(o.id).set(o):Promise.resolve();
-        p2.then(function(){
-          STU.push(o);if(!fbReady)save("m_stu",STU);
-          sReset();sList();sRes(esc(o.name)+" যোগ হয়েছে।");
-        });
+        db.collection("students").doc(o.id).set(o).then(function(){
+          STU.push(o);sReset();sList();sRes(esc(o.name)+" যোগ হয়েছে।");
+        }).catch(function(err){sRes(esc(err.message),1)});
       }
     });
     $("#s_x").addEventListener("click",function(){sReset();sRes("")});
     $("#s_bb").addEventListener("click",function(){var c=$("#s_c").value,ok=0,bad=[],added=[];
       $("#s_bulk").value.split(/\n/).forEach(function(line,idx){if(!line.trim())return;var p=line.split(/\t|,|،/).map(function(x){return x.trim()});var r=parseInt(en(p[0]),10);
         if(!(r>0)||!p[1]||dup(c,r,-1)||added.some(function(a){return a.roll===r})){bad.push(line.trim());return}
-        var o={id:"s"+Date.now()+"_"+idx,cls:c,roll:r,name:p[1],guardian:en(p[2]||"")};
-        added.push(o);ok++;
+        added.push({id:"s"+Date.now()+"_"+idx,cls:c,roll:r,name:p[1],guardian:en(p[2]||"")});ok++;
       });
-      var saveBulk=fbReady&&db?Promise.all(added.map(function(o){return db.collection("students").doc(o.id).set(o)})):Promise.resolve();
-      saveBulk.then(function(){
-        STU=STU.concat(added);if(!fbReady)save("m_stu",STU);
-        sList();if(ok)$("#s_bulk").value="";
+      Promise.all(added.map(function(o){return db.collection("students").doc(o.id).set(o)})).then(function(){
+        STU=STU.concat(added);sList();if(ok)$("#s_bulk").value="";
         sRes(bn(ok)+" জন যোগ হয়েছে।"+(bad.length?" বাদ গেছে: "+esc(bad.join(" | ")):""),bad.length&&!ok);
-      });
+      }).catch(function(err){sRes(esc(err.message),1)});
     });
     $("#sRows").addEventListener("click",function(e){var bt=e.target.closest("button");if(!bt)return;var i=+bt.dataset.i;
       if(bt.dataset.a==="e"){var x=STU[i];ed=i;$("#s_n").value=x.name;$("#s_c").value=x.cls;$("#s_r").value=x.roll;$("#s_p").value=x.guardian||"";$("#s_btn").textContent="সংরক্ষণ";$("#s_x").hidden=false;$("#s_n").focus();sRes("")}
       else if(bt.dataset.sure){
-        var d=STU[i];
-        var tasks=[];
-        EXAMS.forEach(function(ex){
-          delete RES[rkey(ex,d.cls,d.roll)];
-          if(fbReady&&db)tasks.push(db.collection("results").doc(resDocId(ex,d.cls,d.roll)).delete());
-        });
-        if(fbReady&&db)tasks.push(db.collection("students").doc(d.id).delete());
-        Promise.all(tasks).then(function(){
-          STU.splice(i,1);if(!fbReady){save("m_stu",STU);save("m_res",RES)}
-          sReset();sList();sRes("মুছে ফেলা হয়েছে।");
-        });
+        var d=STU[i],tasks=[db.collection("students").doc(d.id).delete()];
+        EXAMS.forEach(function(ex){delete RES[rkey(ex,d.cls,d.roll)];tasks.push(db.collection("results").doc(resDocId(ex,d.cls,d.roll)).delete())});
+        Promise.all(tasks).then(function(){STU.splice(i,1);sReset();sList();sRes("মুছে ফেলা হয়েছে।")}).catch(function(err){sRes(esc(err.message),1)});
       }
       else{bt.dataset.sure="1";bt.textContent="নিশ্চিত মুছুন"}
     });
@@ -663,38 +568,28 @@ function adminView(){
       pubSt()}
     xDraw();
     $("#x_e").addEventListener("change",function(){xMsg("");xDraw()});$("#x_c").addEventListener("change",function(){xMsg("");xDraw()});
-    $("#x_sb").addEventListener("click",function(){var c=$("#x_c").value,l=parseSubj($("#x_s").value);if(!l.length){xMsg("অন্তত একটি কিতাব লিখুন।",1);return}SUBJ[c]=l;saveCurriculum().then(function(){renderSubj();xDraw();xMsg("কিতাবের তালিকা সংরক্ষিত হয়েছে।")})});
+    $("#x_sb").addEventListener("click",function(){var c=$("#x_c").value,l=parseSubj($("#x_s").value);if(!l.length){xMsg("অন্তত একটি কিতাব লিখুন।",1);return}SUBJ[c]=l;saveCurriculum().then(function(){renderSubj();xDraw();xMsg("কিতাবের তালিকা সংরক্ষিত হয়েছে।")}).catch(function(err){xMsg(esc(err.message),1)})});
     $("#x_save").addEventListener("click",function(){var e=$("#x_e").value,c=$("#x_c").value,sj=SUBJ[c]||[],errs=[],n=0;
       var data={};$$("#xT input").forEach(function(inp){var v=en(inp.value).trim();if(v==="")return;var m=parseFloat(v),sb=sj[+inp.dataset.j];
         if(isNaN(m)||m<0||m>sb.f){errs.push(inp.getAttribute("aria-label"));return}
         (data[inp.dataset.r]=data[inp.dataset.r]||{})[sb.n]=m;n++});
       if(errs.length){xMsg("এই ঘরগুলোর নম্বর ভুল (সংখ্যা নয় বা পূর্ণমানের বেশি): "+esc(errs.join("، "))+"।",1);return}
-      var isPub=!!PUB[e+"|"+c];
-      var tasks=[];
+      var isPub=!!PUB[e+"|"+c],tasks=[];
       Object.keys(data).forEach(function(r){
         RES[rkey(e,c,r)]=data[r];
-        if(fbReady&&db){
-          var st=STU.filter(function(s){return s.cls===c&&String(s.roll)===String(r)})[0];
-          tasks.push(db.collection("results").doc(resDocId(e,c,r)).set({exam:e,cls:c,roll:Number(r),studentName:st?st.name:"",marks:data[r],published:isPub,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}));
-        }
+        var st=STU.filter(function(s){return s.cls===c&&String(s.roll)===String(r)})[0];
+        tasks.push(db.collection("results").doc(resDocId(e,c,r)).set({exam:e,cls:c,roll:Number(r),studentName:st?st.name:"",marks:data[r],published:isPub,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}));
       });
-      Promise.all(tasks).then(function(){
-        if(!fbReady)save("m_res",RES);
-        xMsg(bn(n)+"টি নম্বর সংরক্ষিত হয়েছে।");
-      });
+      Promise.all(tasks).then(function(){xMsg(bn(n)+"টি নম্বর সংরক্ষিত হয়েছে।")}).catch(function(err){xMsg(esc(err.message),1)});
     });
     $("#x_pub").addEventListener("click",function(){
       var e=$("#x_e").value,c=$("#x_c").value,k=e+"|"+c;
       PUB[k]=!PUB[k];
       var tasks=[savePublished()];
-      if(fbReady&&db){
-        STU.filter(function(s){return s.cls===c}).forEach(function(s){
-          if(RES[rkey(e,c,s.roll)]){
-            tasks.push(db.collection("results").doc(resDocId(e,c,s.roll)).set({published:!!PUB[k]},{merge:true}));
-          }
-        });
-      }
-      Promise.all(tasks).then(function(){pubSt()});
+      STU.filter(function(s){return s.cls===c}).forEach(function(s){
+        if(RES[rkey(e,c,s.roll)])tasks.push(db.collection("results").doc(resDocId(e,c,s.roll)).set({published:!!PUB[k]},{merge:true}));
+      });
+      Promise.all(tasks).then(function(){pubSt()}).catch(function(err){xMsg(esc(err.message),1)});
     });
   }
 
@@ -706,26 +601,16 @@ function adminView(){
     drawN();
     $("#nForm").addEventListener("submit",function(e){e.preventDefault();
       var n={t:$("#n_t").value.trim(),b:$("#n_b").value.trim(),to:$("#n_to").value,d:today()};
-      var form=this;
-      if(fbReady&&db){
-        var docData=Object.assign({},n,{createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-        db.collection("notices").add(docData).then(function(ref){
-          n.id=ref.id;notices.unshift(n);renderNotices();drawN();form.reset();
-          $("#nOut").innerHTML='<div class="msg"><b>নোটিশ ওয়েবসাইটে প্রকাশিত হয়েছে।</b></div>';
-        });
-      }else{
-        notices.unshift(n);save("m_notices",notices);renderNotices();drawN();form.reset();
-        $("#nOut").innerHTML='<div class="msg"><b>নোটিশ প্রকাশিত হয়েছে।</b></div>';
-      }
+      var form=this,docData=Object.assign({},n,{createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+      db.collection("notices").add(docData).then(function(ref){
+        n.id=ref.id;notices.unshift(n);renderNotices();drawN();form.reset();
+        $("#nOut").innerHTML='<div class="msg"><b>নোটিশ ওয়েবসাইটে প্রকাশিত হয়েছে।</b></div>';
+      }).catch(function(err){$("#nOut").innerHTML='<div class="msg err">'+esc(err.message)+'</div>'});
     });
     $("#nList").addEventListener("click",function(e){
       var bt=e.target.closest("button[data-del]");if(!bt)return;
       var i=+bt.dataset.del,n=notices[i];
-      if(fbReady&&db&&n.id){
-        db.collection("notices").doc(n.id).delete().then(function(){notices.splice(i,1);renderNotices();drawN()});
-      }else{
-        notices.splice(i,1);save("m_notices",notices);renderNotices();drawN();
-      }
+      if(n.id) db.collection("notices").doc(n.id).delete().then(function(){notices.splice(i,1);renderNotices();drawN()});
     });
   }
 
@@ -747,16 +632,14 @@ function adminView(){
   }
 
   if(tab==="ap"){
-    b.innerHTML='<div class="card tbl"><table><thead><tr><th>নম্বর</th><th>নাম</th><th>শ্রেণি</th><th>মোবাইল</th><th>অবস্থা</th></tr></thead><tbody>'+
+    b.innerHTML='<div class="card tbl"><table id="apTbl"><thead><tr><th>নম্বর</th><th>নাম</th><th>শ্রেণি</th><th>মোবাইল</th><th>অবস্থা</th></tr></thead><tbody>'+
     (apps.length?apps.map(function(a,i){return "<tr><td>"+esc(a.no)+"</td><td>"+esc(a.name)+"</td><td>"+esc(a.cls)+"</td><td>"+esc(bn(a.phone))+'</td><td><select data-i="'+i+'" aria-label="অবস্থা">'+["অপেক্ষমাণ","গৃহীত","বাতিল"].map(function(s){return "<option"+(s===a.st?" selected":"")+">"+s+"</option>"}).join("")+"</select></td></tr>"}).join(""):'<tr><td colspan="5" class="muted">কোনো আবেদন আসেনি।</td></tr>')+"</tbody></table></div>";
-    b.addEventListener("change",function(e){var s=e.target.closest("select[data-i]");if(!s)return;
+    $("#apTbl").addEventListener("change",function(e){var s=e.target.closest("select[data-i]");if(!s)return;
       var a=apps[+s.dataset.i];a.st=s.value;
-      if(fbReady&&db){
-        Promise.all([
-          db.collection("admissions").doc(a.no).update({st:a.st}),
-          db.collection("admission_status").doc(a.no).update({st:a.st})
-        ]);
-      }else{save("m_apps",apps)}
+      Promise.all([
+        db.collection("admissions").doc(a.no).update({st:a.st}),
+        db.collection("admission_status").doc(a.no).update({st:a.st})
+      ]);
     });
   }
 
@@ -770,20 +653,22 @@ function adminView(){
   }
 }
 
-if(fbReady && auth){
-  auth.onAuthStateChanged(function(user){
-    currentUser=user;
-    if(user){
-      var host=$("#adminHost");
-      if(host)host.innerHTML='<div class="msg">ডাটাবেস থেকে তথ্য লোড হচ্ছে...</div>';
-      loadAdminFirebaseData().then(renderAdminShell);
-    }else{
-      renderAdminShell();
-    }
-  });
-}else{
-  renderAdminShell();
-}
+auth.onAuthStateChanged(function(user){
+  currentUser=user;
+  var navAdm=$("#navAdmin");
+  if(navAdm)navAdm.hidden=!user;
+  if(user){
+    var host=$("#adminHost");
+    if(host)host.innerHTML='<div class="msg">ডাটাবেস থেকে তথ্য লোড হচ্ছে...</div>';
+    loadAdminFirebaseData().then(renderAdminShell).catch(function(err){
+      if(host)host.innerHTML='<div class="msg err"><b>ডাটাবেস সংযোগে সমস্যা হয়েছে:</b> '+esc(err.message)+'<br><span class="small">Firebase Console-এ Firestore Database তৈরি করা এবং Security Rules পাবলিশ করা আছে কিনা যাচাই করুন।</span></div><div style="margin-top:12px;display:flex;gap:10px"><button class="btn" type="button" id="retryLoad">আবার চেষ্টা করুন</button><button class="btn line" type="button" id="errLogout">লগআউট</button></div>';
+      if($("#retryLoad"))$("#retryLoad").addEventListener("click",function(){loadAdminFirebaseData().then(renderAdminShell)});
+      if($("#errLogout"))$("#errLogout").addEventListener("click",function(){auth.signOut()});
+    });
+  }else{
+    renderAdminShell();
+  }
+});
 
 route();
 })();
