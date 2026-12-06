@@ -86,6 +86,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .tc{display:flex;gap:14px;align-items:center}.av{flex:none;width:54px;height:54px;border-radius:50%;background:var(--soft);color:var(--green);display:grid;place-items:center;font-family:inherit;font-size:1.3rem;font-weight:700}.tc b{display:block;line-height:1.35;font-weight:600}
 .admin-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.st-sec{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);grid-column:1/-1}
+.st-sec h3{margin-bottom:0;color:var(--green)}
 footer{background:var(--green-d);color:#d6e3da;padding:28px 0;font-size:.92rem}
 footer a{color:#f2d98e}
 .f-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -96,7 +98,7 @@ footer a{color:#f2d98e}
 <body>
 
 <header><div class="wrap bar">
-  <a class="logo" href="#home"><span class="mark"><img src="logo.png" alt="মাদ্রাসার লোগো"></span><span><b>জামেয়া মদিনাতুল উলুম মহিলা মাদ্রাসা</b><small>হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেট</small></span></a>
+  <a class="logo" href="#home"><span class="mark"><img src="logo.png" alt="মাদ্রাসার লোগো"></span><span><b id="hdName">জামেয়া মদিনাতুল উলুম মহিলা মাদ্রাসা</b><small id="hdAddr">হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেট</small></span></a>
   <nav aria-label="প্রধান মেনু" id="nav">
     <a href="#home" data-p="home">হোম</a><a href="#about" data-p="about">পরিচিতি</a><a href="#classes" data-p="classes">বিভাগ</a><a href="#teachers" data-p="teachers">শিক্ষক-শিক্ষিকা</a>
     <a href="#admission" data-p="admission">ভর্তি</a><a href="#results" data-p="results">ফলাফল</a><a href="#notice" data-p="notice">নোটিশ</a>
@@ -107,13 +109,12 @@ footer a{color:#f2d98e}
 <main class="wrap" id="app"></main>
 
 <footer><div class="wrap" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap"><img src="logo.png" alt="" width="64" height="69" style="background:#fff;border-radius:10px"><div>
-  <b style="color:#fff">জামেয়া মদিনাতুল উলুম মহিলা মাদ্রাসা</b> · হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেট<br>
-  মুহতামিম: ০১৭৪৭-২৭৩৮৩৫ · ক্লাসের সময়: শনি–বৃহস্পতি, সকাল ১০টা–বিকাল ৩:৩০ পর্যন্ত
+  <b style="color:#fff" id="ftName">জামেয়া মদিনাতুল উলুম মহিলা মাদ্রাসা</b> · <span id="ftAddr">হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেট</span><br>
+  মুহতামিম: <span id="ftPhone">০১৭৪৭-২৭৩৮৩৫</span> · ক্লাসের সময়: <span id="ftTime">শনি–বৃহস্পতি, সকাল ১০টা–বিকাল ৩:৩০ পর্যন্ত</span>
   <div class="f-cta" aria-label="দ্রুত যোগাযোগ">
-    <a href="https://wa.me/8801747273835" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a>
-    <!-- নিচে আপনার আসল ফেসবুক পেজের লিংক ও ইমেইল বসান -->
-    <a href="https://www.facebook.com/" target="_blank" rel="noopener">ফেসবুক পেজ</a>
-    <a href="mailto:example@gmail.com">ইমেইল</a>
+    <a id="ctaWa" href="https://wa.me/8801747273835" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a>
+    <a id="ctaFb" href="https://www.facebook.com/" target="_blank" rel="noopener">ফেসবুক পেজ</a>
+    <a id="ctaEmail" href="mailto:example@gmail.com">ইমেইল</a>
   </div>
 </div></div></footer>
 
@@ -164,19 +165,48 @@ function resDocId(e,c,r){return "r_"+encodeURIComponent(e+"|"+c+"|"+r)}
 var CLASSES=CLS0.slice();
 var SUBJ={};
 CLASSES.forEach(function(c){SUBJ[c]=parseSubj(SUBJ_D[c]||"")});
+var SITE={
+  siteName:"জামেয়া মদিনাতুল উলুম মহিলা মাদ্রাসা",
+  address:"হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেট",
+  heroDesc:"আদর্শ দ্বীনি ও নৈতিক শিক্ষার সমন্বয়ে গড়ে উঠুক আলোকিত প্রজন্ম। জ্ঞান, আমল ও চরিত্র গঠনের প্রত্যয়ে আমাদের পথচলা।",
+  phone:"০১৭৪৭-২৭৩৮৩৫",
+  classTime:"শনি–বৃহস্পতি, সকাল ১০টা–বিকাল ৩:৩০ পর্যন্ত",
+  studentCountText:"২৫০+",
+  estYear:"২০১৬",
+  estSub:"প্রতিষ্ঠা সাল (১৪৩৭ হিজরি)",
+  directorMsg:"আমাদের লক্ষ্য প্রতিটি বোনকে ইলম, আদব ও চরিত্রে গড়ে তোলা।",
+  aboutHistory:"মাদ্রাসাটি ২০১৬ খ্রিষ্টাব্দ (১৪৩৭ হিজরি) সালে হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেটে প্রতিষ্ঠিত হয়।",
+  aboutGoals:"আদর্শ দ্বীনি ও নৈতিক শিক্ষার সমন্বয়\nচরিত্র গঠন ও পর্দার পরিবেশ\nদক্ষ মহিলা আলিমা তৈরি",
+  aboutFeatures:"শুধু মহিলা শিক্ষিকা ও ছাত্রী\nঅনাবাসিক (দিবা) ব্যবস্থা, বোর্ডিং এখনো নেই\nনিরাপদ ও পর্দাসম্মত ভবন\nজ্ঞান, আমল ও চরিত্র গঠনে গুরুত্ব",
+  aboutApproval:"বেফাক বোর্ডের অধীনে নিবন্ধিত। মারকায কোড: B00004375। সর্বোচ্চ মারহালা: ফযীলত (দরসিয়াত স্তর)।",
+  nuraniDesc:"শিশু ও প্রাথমিক স্তরের ছাত্রীদের জন্য। বিশুদ্ধ তিলাওয়াত, দুআ ও মাসায়িল, বাংলা ও গণিত।",
+  kitabDesc:"ধাপে ধাপে আরবি, তাফসীর, হাদীস ও ফিকহ। জামাতসমূহের তালিকা নিচে দেওয়া আছে।",
+  examsText:"বার্ষিক পরীক্ষা ২০২৬, দ্বিতীয় সাময়িক ২০২৬, প্রথম সাময়িক ২০২৬",
+  bkash:"০১৭XXXXXXXX",
+  bkashType:"পার্সোনাল",
+  nagad:"০১৯XXXXXXXX",
+  nagadType:"পার্সোনাল",
+  bankInfo:"ব্যাংকের নাম, শাখা",
+  bankAccName:"জামেয়া মদিনাতুল উলুম মহিলা মাদ্রাসা",
+  bankAccNo:"XXXX-XXXX-XXXX",
+  whatsapp:"01747273835",
+  fbUrl:"https://www.facebook.com/",
+  email:""
+};
+
 var STU=[], RES={}, PUB={}, notices=[], apps=[], attLog=[], msgs=[], donations=[];
 var teach=(function(){var a=[],i;for(i=1;i<=5;i++)a.push({g:"শিক্ষিকা",n:"",r:"পদবি যোগ হবে",s:""});for(i=1;i<=7;i++)a.push({g:"শিক্ষক",n:"",r:"পদবি যোগ হবে",s:""});return a})();
 
 function put(id,html){var s=document.createElement("section");s.className="page";s.id="p-"+id;s.innerHTML=html;$("#app").appendChild(s)}
 
-put("home",'<div style="margin:-32px -18px 28px"><div class="hero"><div class="wrap in"><img src="logo.png" alt="জামেয়া মদিনাতুল উলুম মহিলা মাদ্রাসার লোগো"><div class="tx"><h1>জামেয়া মদিনাতুল উলুম মহিলা মাদ্রাসা</h1><p class="addr">হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেট</p><p>আদর্শ দ্বীনি ও নৈতিক শিক্ষার সমন্বয়ে গড়ে উঠুক আলোকিত প্রজন্ম। জ্ঞান, আমল ও চরিত্র গঠনের প্রত্যয়ে আমাদের পথচলা।</p><div class="btns"><a class="btn" href="#admission">অনলাইনে ভর্তি</a><a class="btn ghost" href="#results">ফলাফল দেখুন</a><a class="btn ghost" href="#donate">দান করুন</a></div></div></div></div></div>'+
-'<div class="grid" style="margin-bottom:28px"><div class="card"><div class="stat" id="stCls">'+bn(CLASSES.length)+'টি</div>শ্রেণি/জামাত</div><div class="card"><div class="stat">'+bn(250)+'+</div>ছাত্রী</div><div class="card"><div class="stat" id="stTeach">'+bn(teach.length)+' জন</div>শিক্ষক-শিক্ষিকা</div><div class="card"><div class="stat">২০১৬</div>প্রতিষ্ঠা সাল (১৪৩৭ হিজরি)</div></div>'+
+put("home",'<div style="margin:-32px -18px 28px"><div class="hero"><div class="wrap in"><img src="logo.png" alt="মাদ্রাসার লোগো"><div class="tx"><h1 id="heroTitle"></h1><p class="addr" id="heroAddr"></p><p id="heroDesc"></p><div class="btns"><a class="btn" href="#admission">অনলাইনে ভর্তি</a><a class="btn ghost" href="#results">ফলাফল দেখুন</a><a class="btn ghost" href="#donate">দান করুন</a></div></div></div></div></div>'+
+'<div class="grid" style="margin-bottom:28px"><div class="card"><div class="stat" id="stCls"></div>শ্রেণি/জামাত</div><div class="card"><div class="stat" id="stStu"></div>ছাত্রী</div><div class="card"><div class="stat" id="stTeach"></div>শিক্ষক-শিক্ষিকা</div><div class="card"><div class="stat" id="stEst"></div><span id="stEstSub"></span></div></div>'+
 '<h2>সর্বশেষ নোটিশ</h2><div id="homeNotices"></div><p><a href="#notice">সব নোটিশ দেখুন</a></p>'+
-'<div class="card tint"><h3>মুহতামিমা/পরিচালকের বাণী</h3><p>এখানে মাদ্রাসা প্রধানের সংক্ষিপ্ত বাণী লিখুন। আমাদের লক্ষ্য প্রতিটি বোনকে ইলম, আদব ও চরিত্রে গড়ে তোলা।</p></div>');
+'<div class="card tint"><h3>মুহতামিমা/পরিচালকের বাণী</h3><p id="directorMsgText" style="white-space:pre-line"></p></div>');
 
-put("about",'<h2>মাদ্রাসা পরিচিতি</h2><div class="grid"><div class="card"><h3>ইতিহাস</h3><p>মাদ্রাসাটি ২০১৬ খ্রিষ্টাব্দ (১৪৩৭ হিজরি) সালে হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেটে প্রতিষ্ঠিত হয়। প্রতিষ্ঠাতা ও শুরুর গল্প এখানে যোগ হবে।</p></div><div class="card"><h3>লক্ষ্য ও উদ্দেশ্য</h3><ul class="tick"><li>আদর্শ দ্বীনি ও নৈতিক শিক্ষার সমন্বয়</li><li>চরিত্র গঠন ও পর্দার পরিবেশ</li><li>দক্ষ মহিলা আলিমা তৈরি</li></ul></div><div class="card"><h3>আমাদের ব্যবস্থা</h3><ul class="tick"><li>শুধু মহিলা শিক্ষিকা ও ছাত্রী</li><li>অনাবাসিক (দিবা) ব্যবস্থা, বোর্ডিং এখনো নেই</li><li>নিরাপদ ও পর্দাসম্মত ভবন</li><li>জ্ঞান, আমল ও চরিত্র গঠনে গুরুত্ব</li></ul></div><div class="card"><h3>অনুমোদন</h3><p>বেফাক বোর্ডের অধীনে নিবন্ধিত। মারকায কোড: <b>B00004375</b>। সর্বোচ্চ মারহালা: ফযীলত (দরসিয়াত স্তর)।</p><h3 style="margin-top:14px">মুহতামিম (প্রতিষ্ঠাতা পরিচালক)</h3><p>মোবাইল: <b>০১৭৪৭-২৭৩৮৩৫</b></p></div></div>');
+put("about",'<h2>মাদ্রাসা পরিচিতি</h2><div class="grid"><div class="card"><h3>ইতিহাস</h3><p id="abHist" style="white-space:pre-line"></p></div><div class="card"><h3>লক্ষ্য ও উদ্দেশ্য</h3><ul class="tick" id="abGoals"></ul></div><div class="card"><h3>আমাদের ব্যবস্থা</h3><ul class="tick" id="abFeat"></ul></div><div class="card"><h3>অনুমোদন</h3><p id="abAppr" style="white-space:pre-line"></p><h3 style="margin-top:14px">মুহতামিম (প্রতিষ্ঠাতা পরিচালক)</h3><p>মোবাইল: <b id="abPhone"></b></p></div></div>');
 
-put("classes",'<h2>শিক্ষা বিভাগ</h2><div class="grid"><div class="card"><h3>নূরানী বিভাগ</h3><p>শিশু ও প্রাথমিক স্তরের ছাত্রীদের জন্য। বিশুদ্ধ তিলাওয়াত, দুআ ও মাসায়িল, বাংলা ও গণিত।</p><p class="small muted">সময়: সকাল ১০টা–বিকাল ৩:৩০ পর্যন্ত</p></div><div class="card"><h3>কিতাব বিভাগ</h3><p>ধাপে ধাপে আরবি, তাফসীর, হাদীস ও ফিকহ। জামাতসমূহের তালিকা নিচে দেওয়া আছে।</p></div></div><h3 style="margin-top:26px">শ্রেণি/জামাত ও কিতাবসমূহ</h3><div class="card tbl"><table><thead><tr><th>শ্রেণি/জামাত</th><th>কিতাব ও বিষয়</th></tr></thead><tbody id="subjTbl"></tbody></table></div>');
+put("classes",'<h2>শিক্ষা বিভাগ</h2><div class="grid"><div class="card"><h3>নূরানী বিভাগ</h3><p id="clNurani" style="white-space:pre-line"></p><p class="small muted">সময়: <span id="clTime"></span></p></div><div class="card"><h3>কিতাব বিভাগ</h3><p id="clKitab" style="white-space:pre-line"></p></div></div><h3 style="margin-top:26px">শ্রেণি/জামাত ও কিতাবসমূহ</h3><div class="card tbl"><table><thead><tr><th>শ্রেণি/জামাত</th><th>কিতাব ও বিষয়</th></tr></thead><tbody id="subjTbl"></tbody></table></div>');
 
 put("admission",'<h2>অনলাইন ভর্তি ফরম</h2><p class="muted">মাদ্রাসা অনাবাসিক। অভিভাবক সব তথ্য দিয়ে আবেদন করুন। আবেদন নম্বর দিয়ে পরে অবস্থা দেখা যাবে।</p>'+
 '<form class="f card" id="admForm"><div><label for="a_name">ছাত্রীর নাম *</label><input id="a_name" required></div><div><label for="a_dob">জন্ম তারিখ *</label><input id="a_dob" type="date" required></div>'+
@@ -187,18 +217,18 @@ put("admission",'<h2>অনলাইন ভর্তি ফরম</h2><p class="
 '<h3 style="margin-top:28px">আবেদনের অবস্থা দেখুন</h3><div class="card"><label for="chk">আবেদন নম্বর</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="chk" style="flex:1;min-width:180px" placeholder="যেমন: ADM-10001"><button class="btn line" id="chkBtn" type="button">দেখুন</button></div><div id="chkOut"></div></div>');
 
 put("results",'<h2>পরীক্ষার ফলাফল</h2><p class="muted">পরীক্ষা, শ্রেণি/জামাত ও রোল নম্বর দিয়ে ফলাফল দেখুন।</p>'+
-'<form class="f card" id="resForm"><div><label for="r_exam">পরীক্ষা</label><select id="r_exam"><option>বার্ষিক পরীক্ষা ২০২৬</option><option>দ্বিতীয় সাময়িক ২০২৬</option><option>প্রথম সাময়িক ২০২৬</option></select></div><div><label for="r_cls">শ্রেণি/জামাত</label><select id="r_cls"></select></div><div><label for="r_roll">রোল নম্বর</label><input id="r_roll" inputmode="numeric" required></div><div style="align-self:end"><button class="btn" type="submit" id="resBtn">ফলাফল দেখুন</button></div></form><div id="resOut"></div>');
+'<form class="f card" id="resForm"><div><label for="r_exam">পরীক্ষা</label><select id="r_exam"></select></div><div><label for="r_cls">শ্রেণি/জামাত</label><select id="r_cls"></select></div><div><label for="r_roll">রোল নম্বর</label><input id="r_roll" inputmode="numeric" required></div><div style="align-self:end"><button class="btn" type="submit" id="resBtn">ফলাফল দেখুন</button></div></form><div id="resOut"></div>');
 
 put("notice",'<h2>নোটিশ বোর্ড</h2><div id="allNotices"></div>');
 
 put("teachers",'<h2>শিক্ষক-শিক্ষিকা</h2><h3>শিক্ষিকাবৃন্দ</h3><div class="grid" id="tcF"></div><h3 style="margin-top:26px">শিক্ষকবৃন্দ</h3><div class="grid" id="tcM"></div>');
 
 put("contact",'<h2>অভিভাবকের সঙ্গে যোগাযোগ</h2><div class="grid"><div><form class="f card" id="conForm" style="grid-template-columns:1fr"><div><label for="c_name">অভিভাবকের নাম *</label><input id="c_name" required></div><div><label for="c_stu">ছাত্রীর নাম ও শ্রেণি</label><input id="c_stu"></div><div><label for="c_phone">মোবাইল *</label><input id="c_phone" inputmode="numeric" required></div><div><label for="c_to">কার কাছে?</label><select id="c_to"><option>অফিস</option><option>শ্রেণি শিক্ষিকা</option><option>মুহতামিমা</option><option>হিসাব বিভাগ</option></select></div><div><label for="c_msg">বার্তা *</label><textarea id="c_msg" required></textarea></div><button class="btn" type="submit" id="conBtn">বার্তা পাঠান</button></form><div id="conOut"></div></div>'+
-'<div class="card"><h3>সরাসরি যোগাযোগ</h3><p>মুহতামিম (প্রতিষ্ঠাতা পরিচালক):<br><b>০১৭৪৭-২৭৩৮৩৫</b></p><p>ঠিকানা: হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেট</p><p class="small muted">ক্লাসের সময়: শনি–বৃহস্পতি, সকাল ১০টা–বিকাল ৩:৩০ পর্যন্ত</p></div></div>');
+'<div class="card"><h3>সরাসরি যোগাযোগ</h3><p>মুহতামিম (প্রতিষ্ঠাতা পরিচালক):<br><b id="conPhone"></b></p><p>ঠিকানা: <span id="conAddr"></span></p><p class="small muted">ক্লাসের সময়: <span id="conTime"></span></p></div></div>');
 
 put("donate",'<h2>দান ও সদকা</h2><p class="muted">আপনার দান মাদ্রাসার ছাত্রীদের শিক্ষা, ভবন ও এতিম ছাত্রীদের সহায়তায় ব্যবহৃত হবে। আল্লাহ কবুল করুন।</p>'+
 '<div class="grid"><div class="card"><h3>দানের খাত</h3><div class="chips" id="dFund"></div><h3 style="margin-top:18px">পরিমাণ (টাকা)</h3><div class="chips" id="dAmt"></div><div style="margin-top:12px"><label for="d_amt">অন্য পরিমাণ</label><input id="d_amt" inputmode="numeric" placeholder="যেমন: ১০০০"></div></div>'+
-'<div class="card"><h3>যেভাবে দান পাঠাবেন</h3><div class="pay"><span><b>বিকাশ</b> (পার্সোনাল)<br><code>০১৭XXXXXXXX</code></span><button class="btn line cp" data-c="017XXXXXXXX" type="button">কপি</button></div><div class="pay"><span><b>নগদ</b> (পার্সোনাল)<br><code>০১৯XXXXXXXX</code></span><button class="btn line cp" data-c="019XXXXXXXX" type="button">কপি</button></div><div class="pay"><span><b>ব্যাংক একাউন্ট</b><br>ব্যাংকের নাম, শাখা<br>একাউন্ট নাম: জামেয়া মদিনাতুল উলুম মহিলা মাদ্রাসা<br><code>XXXX-XXXX-XXXX</code></span><button class="btn line cp" data-c="XXXX-XXXX-XXXX" type="button">কপি</button></div><p class="small muted" id="cpMsg" aria-live="polite">উপরের বিকাশ/নগদ/ব্যাংক নম্বরগুলো আপনার আসল নম্বরে বদলে নিন।</p></div></div>'+
+'<div class="card"><h3>যেভাবে দান পাঠাবেন</h3><div class="pay"><span><b>বিকাশ</b> (<span id="dnBkT"></span>)<br><code id="dnBkN"></code></span><button class="btn line cp" id="cpBk" type="button">কপি</button></div><div class="pay"><span><b>নগদ</b> (<span id="dnNgT"></span>)<br><code id="dnNgN"></code></span><button class="btn line cp" id="cpNg" type="button">কপি</button></div><div class="pay"><span><b>ব্যাংক একাউন্ট</b><br><span id="dnBkInfo"></span><br>একাউন্ট নাম: <span id="dnBkAccN"></span><br><code id="dnBkAccNo"></code></span><button class="btn line cp" id="cpBank" type="button">কপি</button></div><p class="small muted" id="cpMsg" aria-live="polite">নম্বর কপি করে টাকা পাঠান।</p></div></div>'+
 '<form class="f card" id="donForm" style="margin-top:16px"><div class="full"><h3>পাঠানোর পর তথ্য জানান</h3><p class="small muted">টাকা পাঠিয়ে লেনদেন আইডি (TrxID) জানালে অফিস মিলিয়ে রশিদ দেবে।</p></div><div><label for="d_name">আপনার নাম (ঐচ্ছিক)</label><input id="d_name"></div><div><label for="d_phone">মোবাইল *</label><input id="d_phone" inputmode="numeric" required></div><div><label for="d_trx">লেনদেন আইডি *</label><input id="d_trx" required></div><div style="align-self:end"><button class="btn brass" type="submit" id="donBtn">তথ্য জমা দিন</button></div></form><div id="donOut"></div>');
 
 put("admin",'<h2>পরিচালনা প্যানেল</h2><div id="adminHost"></div>');
@@ -210,6 +240,57 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);
+
+function listHtml(text){
+  return String(text||"").split(/\n/).map(function(x){return x.trim()}).filter(Boolean).map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+}
+
+function applySiteSettings(){
+  document.title=SITE.siteName||"মাদ্রাসা পোর্টাল";
+  $("#hdName").textContent=SITE.siteName;$("#hdAddr").textContent=SITE.address;
+  $("#ftName").textContent=SITE.siteName;$("#ftAddr").textContent=SITE.address;
+  $("#ftPhone").textContent=SITE.phone;$("#ftTime").textContent=SITE.classTime;
+  $("#heroTitle").textContent=SITE.siteName;$("#heroAddr").textContent=SITE.address;$("#heroDesc").textContent=SITE.heroDesc;
+  $("#stStu").textContent=SITE.studentCountText||"০";
+  $("#stEst").textContent=SITE.estYear||"২০১৬";
+  $("#stEstSub").textContent=SITE.estSub||"প্রতিষ্ঠা সাল";
+  $("#directorMsgText").textContent=SITE.directorMsg||"";
+
+  $("#abHist").textContent=SITE.aboutHistory||"";
+  $("#abGoals").innerHTML=listHtml(SITE.aboutGoals);
+  $("#abFeat").innerHTML=listHtml(SITE.aboutFeatures);
+  $("#abAppr").textContent=SITE.aboutApproval||"";
+  $("#abPhone").textContent=SITE.phone||"";
+
+  $("#clNurani").textContent=SITE.nuraniDesc||"";
+  $("#clTime").textContent=SITE.classTime||"";
+  $("#clKitab").textContent=SITE.kitabDesc||"";
+
+  $("#conPhone").textContent=SITE.phone||"";
+  $("#conAddr").textContent=SITE.address||"";
+  $("#conTime").textContent=SITE.classTime||"";
+
+  $("#dnBkT").textContent=SITE.bkashType||"পার্সোনাল";
+  $("#dnBkN").textContent=SITE.bkash||"";
+  $("#cpBk").dataset.c=en(SITE.bkash||"");
+  $("#dnNgT").textContent=SITE.nagadType||"পার্সোনাল";
+  $("#dnNgN").textContent=SITE.nagad||"";
+  $("#cpNg").dataset.c=en(SITE.nagad||"");
+  $("#dnBkInfo").textContent=SITE.bankInfo||"";
+  $("#dnBkAccN").textContent=SITE.bankAccName||"";
+  $("#dnBkAccNo").textContent=SITE.bankAccNo||"";
+  $("#cpBank").dataset.c=en(SITE.bankAccNo||"");
+
+  var exList=String(SITE.examsText||"").split(/[,،\n]/).map(function(x){return x.trim()}).filter(Boolean);
+  if(exList.length) EXAMS=exList;
+  $("#r_exam").innerHTML=EXAMS.map(function(x){return "<option>"+esc(x)+"</option>"}).join("");
+
+  var wa=en(SITE.whatsapp||"01747273835").replace(/\D/g,"");
+  if(wa.charAt(0)==="0") wa="88"+wa;
+  $("#ctaWa").href="https://wa.me/"+wa;
+  if(SITE.fbUrl){$("#ctaFb").href=SITE.fbUrl;$("#ctaFb").hidden=false}else{$("#ctaFb").hidden=true}
+  if(SITE.email){$("#ctaEmail").href="mailto:"+SITE.email;$("#ctaEmail").hidden=false}else{$("#ctaEmail").hidden=true}
+}
 
 function noteHtml(n){return '<div class="note-item"><b>'+esc(n.t)+'</b><span class="tag">'+esc(n.to)+'</span><br><time>'+esc(n.d)+'</time><div>'+esc(n.b)+'</div></div>'}
 function renderNotices(){
@@ -233,14 +314,18 @@ function refreshClasses(){
   renderSubj();
   var e=$("#stCls");if(e)e.textContent=bn(CLASSES.length)+"টি";
 }
-renderNotices();renderTeachers();refreshClasses();
+applySiteSettings();renderNotices();renderTeachers();refreshClasses();
 
 function saveCurriculum(){return db.collection("settings").doc("curriculum").set({classes:CLASSES,subjects:SUBJ})}
 function saveTeachers(){return db.collection("settings").doc("teachers").set({list:teach})}
 function savePublished(){return db.collection("settings").doc("published").set({map:PUB})}
+function saveSiteSettings(){return db.collection("settings").doc("site").set(SITE)}
 
 function loadPublicFirebase(){
   if(!db) return;
+  db.collection("settings").doc("site").get().then(function(doc){
+    if(doc.exists && doc.data()){SITE=Object.assign(SITE,doc.data());applySiteSettings()}
+  }).catch(function(){});
   db.collection("settings").doc("curriculum").get().then(function(doc){
     if(doc.exists && doc.data()){
       var d=doc.data();
@@ -353,6 +438,10 @@ var tab="att";
 
 function loadAdminFirebaseData(){
   return Promise.all([
+    db.collection("settings").doc("site").get().then(function(doc){
+      if(!doc.exists) return saveSiteSettings();
+      if(doc.data()) SITE=Object.assign(SITE,doc.data());
+    }),
     db.collection("settings").doc("curriculum").get().then(function(doc){
       if(!doc.exists) return saveCurriculum();
       var d=doc.data();
@@ -393,7 +482,7 @@ function loadAdminFirebaseData(){
       notices=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x});
     })
   ]).then(function(){
-    refreshClasses();renderTeachers();renderNotices();
+    applySiteSettings();refreshClasses();renderTeachers();renderNotices();
   });
 }
 
@@ -414,7 +503,7 @@ function renderAdminShell(){
   }
 
   host.innerHTML='<div class="admin-bar"><div class="small muted">লগইন করা আছে: <b>'+esc(currentUser.email)+'</b></div><button class="btn line" type="button" id="logoutBtn" style="padding:6px 14px">লগআউট</button></div>'+
-  '<div class="tabs" id="aTabs"><button class="chip'+(tab==="att"?" on":"")+'" data-t="att">হাজিরা</button><button class="chip'+(tab==="cl"?" on":"")+'" data-t="cl">শ্রেণি ও কিতাব</button><button class="chip'+(tab==="st"?" on":"")+'" data-t="st">ছাত্রী</button><button class="chip'+(tab==="rs"?" on":"")+'" data-t="rs">ফলাফল এন্ট্রি</button><button class="chip'+(tab==="nt"?" on":"")+'" data-t="nt">নোটিশ</button><button class="chip'+(tab==="tc"?" on":"")+'" data-t="tc">শিক্ষক-শিক্ষিকা</button><button class="chip'+(tab==="ap"?" on":"")+'" data-t="ap">ভর্তি আবেদন</button><button class="chip'+(tab==="ms"?" on":"")+'" data-t="ms">বার্তা</button><button class="chip'+(tab==="dn"?" on":"")+'" data-t="dn">দান তথ্য</button></div><div id="aBody"></div>';
+  '<div class="tabs" id="aTabs"><button class="chip'+(tab==="att"?" on":"")+'" data-t="att">হাজিরা</button><button class="chip'+(tab==="cl"?" on":"")+'" data-t="cl">শ্রেণি ও কিতাব</button><button class="chip'+(tab==="st"?" on":"")+'" data-t="st">ছাত্রী</button><button class="chip'+(tab==="rs"?" on":"")+'" data-t="rs">ফলাফল এন্ট্রি</button><button class="chip'+(tab==="nt"?" on":"")+'" data-t="nt">নোটিশ</button><button class="chip'+(tab==="tc"?" on":"")+'" data-t="tc">শিক্ষক-শিক্ষিকা</button><button class="chip'+(tab==="ap"?" on":"")+'" data-t="ap">ভর্তি আবেদন</button><button class="chip'+(tab==="ms"?" on":"")+'" data-t="ms">বার্তা</button><button class="chip'+(tab==="dn"?" on":"")+'" data-t="dn">দান তথ্য</button><button class="chip'+(tab==="stng"?" on":"")+'" data-t="stng">সেটিংস</button></div><div id="aBody"></div>';
 
   $("#logoutBtn").addEventListener("click",function(){auth.signOut()});
   $("#aTabs").addEventListener("click",function(e){
@@ -556,7 +645,7 @@ function adminView(){
   }
 
   if(tab==="rs"){
-    b.innerHTML='<div class="card"><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end"><div><label for="x_e">পরীক্ষা</label><select id="x_e">'+EXAMS.map(function(x){return "<option>"+x+"</option>"}).join("")+'</select></div><div><label for="x_c">শ্রেণি</label><select id="x_c">'+opts+'</select></div></div>'+
+    b.innerHTML='<div class="card"><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end"><div><label for="x_e">পরীক্ষা</label><select id="x_e">'+EXAMS.map(function(x){return "<option>"+esc(x)+"</option>"}).join("")+'</select></div><div><label for="x_c">শ্রেণি</label><select id="x_c">'+opts+'</select></div></div>'+
     '<div style="margin-top:12px"><label for="x_s">এই জামাতের কিতাব ও পূর্ণমান (কিতাবের নাম:পূর্ণমান, কমা দিয়ে লিখুন)</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="x_s" style="flex:1;min-width:220px"><button class="btn line" id="x_sb" type="button">কিতাব সংরক্ষণ</button></div></div><div id="xMsg" aria-live="polite"></div></div>'+
     '<div class="card tbl" style="margin-top:14px"><table id="xT"></table></div><div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="x_save" type="button">নম্বর সংরক্ষণ</button><button class="btn brass" id="x_pub" type="button"></button><span id="x_st"></span></div>';
     function xMsg(m,err){$("#xMsg").innerHTML=m?'<div class="msg'+(err?" err":"")+'">'+m+"</div>":""}
@@ -650,6 +739,83 @@ function adminView(){
   if(tab==="dn"){
     b.innerHTML='<div class="card tbl"><table><thead><tr><th>তারিখ</th><th>খাত</th><th>পরিমাণ</th><th>দাতা</th><th>মোবাইল</th><th>TrxID</th></tr></thead><tbody>'+
     (donations.length?donations.map(function(d){return "<tr><td>"+esc(d.d)+"</td><td>"+esc(d.fund)+"</td><td>"+esc(bn(d.amt))+"</td><td>"+esc(d.name)+"</td><td>"+esc(bn(d.phone))+"</td><td><code>"+esc(d.trx)+"</code></td></tr>"}).join(""):'<tr><td colspan="6" class="muted">এখনো কোনো দানের তথ্য জমা হয়নি।</td></tr>')+"</tbody></table></div>";
+  }
+
+  if(tab==="stng"){
+    function val(k){return esc(SITE[k]||"").replace(/"/g,"&quot;")}
+    b.innerHTML='<form class="f card" id="siteForm">'+
+    '<div class="st-sec" style="margin-top:0;padding-top:0;border:0"><h3>প্রতিষ্ঠানের মূল তথ্য</h3></div>'+
+    '<div><label for="s_sn">মাদ্রাসার নাম</label><input id="s_sn" value="'+val("siteName")+'"></div>'+
+    '<div><label for="s_ph">মুহতামিমের মোবাইল</label><input id="s_ph" value="'+val("phone")+'"></div>'+
+    '<div class="full"><label for="s_ad">ঠিকানা</label><input id="s_ad" value="'+val("address")+'"></div>'+
+    '<div class="full"><label for="s_tm">ক্লাসের সময়</label><input id="s_tm" value="'+val("classTime")+'"></div>'+
+    '<div class="full"><label for="s_hd">হোমপেজের মূল বিবরণ / স্লোগান</label><textarea id="s_hd">'+esc(SITE.heroDesc||"")+'</textarea></div>'+
+    '<div><label for="s_sc">হোমপেজে ছাত্রী সংখ্যা</label><input id="s_sc" placeholder="যেমন: ২৫০+" value="'+val("studentCountText")+'"></div>'+
+    '<div><label for="s_ey">প্রতিষ্ঠা সাল</label><input id="s_ey" value="'+val("estYear")+'"></div>'+
+    '<div class="full"><label for="s_es">প্রতিষ্ঠা সালের নিচের লেখা</label><input id="s_es" value="'+val("estSub")+'"></div>'+
+    '<div class="full"><label for="s_dm">মুহতামিমা/পরিচালকের বাণী</label><textarea id="s_dm">'+esc(SITE.directorMsg||"")+'</textarea></div>'+
+
+    '<div class="st-sec"><h3>যোগাযোগ ও সোশ্যাল লিংক (নিচের বাটন)</h3></div>'+
+    '<div class="full"><label for="s_fb">ফেসবুক পেজের লিংক</label><input id="s_fb" type="url" placeholder="https://www.facebook.com/yourpage" value="'+val("fbUrl")+'"></div>'+
+    '<div><label for="s_em">মাদ্রাসার ইমেইল</label><input id="s_em" type="email" placeholder="madrasa@gmail.com" value="'+val("email")+'"></div>'+
+    '<div><label for="s_wa">হোয়াটসঅ্যাপ নম্বর</label><input id="s_wa" inputmode="numeric" value="'+val("whatsapp")+'"></div>'+
+
+    '<div class="st-sec"><h3>মাদ্রাসা পরিচিতি ও শিক্ষা বিভাগ</h3></div>'+
+    '<div class="full"><label for="s_ah">ইতিহাস</label><textarea id="s_ah">'+esc(SITE.aboutHistory||"")+'</textarea></div>'+
+    '<div class="full"><label for="s_ag">লক্ষ্য ও উদ্দেশ্য (প্রতি লাইনে একটি পয়েন্ট)</label><textarea id="s_ag">'+esc(SITE.aboutGoals||"")+'</textarea></div>'+
+    '<div class="full"><label for="s_af">আমাদের ব্যবস্থা (প্রতি লাইনে একটি পয়েন্ট)</label><textarea id="s_af">'+esc(SITE.aboutFeatures||"")+'</textarea></div>'+
+    '<div class="full"><label for="s_aa">অনুমোদন / বোর্ড তথ্য</label><textarea id="s_aa">'+esc(SITE.aboutApproval||"")+'</textarea></div>'+
+    '<div class="full"><label for="s_nd">নূরানী বিভাগের বিবরণ</label><textarea id="s_nd">'+esc(SITE.nuraniDesc||"")+'</textarea></div>'+
+    '<div class="full"><label for="s_kd">কিতাব বিভাগের বিবরণ</label><textarea id="s_kd">'+esc(SITE.kitabDesc||"")+'</textarea></div>'+
+    '<div class="full"><label for="s_ex">পরীক্ষার নামসমূহ (কমা দিয়ে আলাদা করুন)</label><input id="s_ex" value="'+val("examsText")+'"></div>'+
+
+    '<div class="st-sec"><h3>দান ও সদকা (পেমেন্ট নম্বরসমূহ)</h3></div>'+
+    '<div><label for="s_bkn">বিকাশ নম্বর</label><input id="s_bkn" value="'+val("bkash")+'"></div>'+
+    '<div><label for="s_bkt">বিকাশ ধরন (পার্সোনাল/মার্চেন্ট)</label><input id="s_bkt" value="'+val("bkashType")+'"></div>'+
+    '<div><label for="s_ngn">নগদ নম্বর</label><input id="s_ngn" value="'+val("nagad")+'"></div>'+
+    '<div><label for="s_ngt">নগদ ধরন</label><input id="s_ngt" value="'+val("nagadType")+'"></div>'+
+    '<div class="full"><label for="s_bi">ব্যাংকের নাম ও শাখা</label><input id="s_bi" value="'+val("bankInfo")+'"></div>'+
+    '<div><label for="s_ban">ব্যাংক একাউন্টের নাম</label><input id="s_ban" value="'+val("bankAccName")+'"></div>'+
+    '<div><label for="s_bao">ব্যাংক একাউন্ট নম্বর</label><input id="s_bao" value="'+val("bankAccNo")+'"></div>'+
+
+    '<div class="full"><button class="btn" type="submit" id="st_sv">সব তথ্য সংরক্ষণ করুন</button></div></form><div id="stOut"></div>';
+
+    $("#siteForm").addEventListener("submit",function(e){e.preventDefault();
+      SITE.siteName=$("#s_sn").value.trim()||SITE.siteName;
+      SITE.phone=$("#s_ph").value.trim();
+      SITE.address=$("#s_ad").value.trim();
+      SITE.classTime=$("#s_tm").value.trim();
+      SITE.heroDesc=$("#s_hd").value.trim();
+      SITE.studentCountText=$("#s_sc").value.trim();
+      SITE.estYear=$("#s_ey").value.trim();
+      SITE.estSub=$("#s_es").value.trim();
+      SITE.directorMsg=$("#s_dm").value.trim();
+      SITE.fbUrl=$("#s_fb").value.trim();
+      SITE.email=$("#s_em").value.trim();
+      SITE.whatsapp=en($("#s_wa").value).trim()||"01747273835";
+      SITE.aboutHistory=$("#s_ah").value.trim();
+      SITE.aboutGoals=$("#s_ag").value.trim();
+      SITE.aboutFeatures=$("#s_af").value.trim();
+      SITE.aboutApproval=$("#s_aa").value.trim();
+      SITE.nuraniDesc=$("#s_nd").value.trim();
+      SITE.kitabDesc=$("#s_kd").value.trim();
+      SITE.examsText=$("#s_ex").value.trim();
+      SITE.bkash=$("#s_bkn").value.trim();
+      SITE.bkashType=$("#s_bkt").value.trim();
+      SITE.nagad=$("#s_ngn").value.trim();
+      SITE.nagadType=$("#s_ngt").value.trim();
+      SITE.bankInfo=$("#s_bi").value.trim();
+      SITE.bankAccName=$("#s_ban").value.trim();
+      SITE.bankAccNo=$("#s_bao").value.trim();
+
+      var btn=$("#st_sv");btn.disabled=true;btn.textContent="সংরক্ষণ হচ্ছে...";
+      saveSiteSettings().then(function(){
+        applySiteSettings();
+        $("#stOut").innerHTML='<div class="msg"><b>সব তথ্য সফলভাবে সংরক্ষিত হয়েছে।</b> এখন পুরো ওয়েবসাইটে নতুন তথ্য দেখা যাবে।</div>';
+      }).catch(function(err){
+        $("#stOut").innerHTML='<div class="msg err">'+esc(err.message)+'</div>';
+      }).finally(function(){btn.disabled=false;btn.textContent="সব তথ্য সংরক্ষণ করুন"});
+    });
   }
 }
 
