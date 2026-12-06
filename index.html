@@ -171,7 +171,12 @@ var SITE={
   heroDesc:"আদর্শ দ্বীনি ও নৈতিক শিক্ষার সমন্বয়ে গড়ে উঠুক আলোকিত প্রজন্ম। জ্ঞান, আমল ও চরিত্র গঠনের প্রত্যয়ে আমাদের পথচলা।",
   phone:"০১৭৪৭-২৭৩৮৩৫",
   classTime:"শনি–বৃহস্পতি, সকাল ১০টা–বিকাল ৩:৩০ পর্যন্ত",
+  classCountText:"",
+  classCountLabel:"শ্রেণি/জামাত",
   studentCountText:"২৫০+",
+  studentCountLabel:"ছাত্রী",
+  teacherCountText:"",
+  teacherCountLabel:"শিক্ষক-শিক্ষিকা",
   estYear:"২০১৬",
   estSub:"প্রতিষ্ঠা সাল (১৪৩৭ হিজরি)",
   directorTitle:"মুহতামিম সাহেবের বাণী",
@@ -180,9 +185,15 @@ var SITE={
   aboutGoals:"আদর্শ দ্বীনি ও নৈতিক শিক্ষার সমন্বয়\nচরিত্র গঠন ও পর্দার পরিবেশ\nদক্ষ মহিলা আলিমা তৈরি",
   aboutFeatures:"শুধু মহিলা শিক্ষিকা ও ছাত্রী\nঅনাবাসিক (দিবা) ব্যবস্থা, বোর্ডিং এখনো নেই\nনিরাপদ ও পর্দাসম্মত ভবন\nজ্ঞান, আমল ও চরিত্র গঠনে গুরুত্ব",
   aboutApproval:"বেফাক বোর্ডের অধীনে নিবন্ধিত। মারকায কোড: B00004375। সর্বোচ্চ মারহালা: ফযীলত (দরসিয়াত স্তর)।",
+  nuraniTitle:"নূরানী বিভাগ",
   nuraniDesc:"শিশু ও প্রাথমিক স্তরের ছাত্রীদের জন্য। বিশুদ্ধ তিলাওয়াত, দুআ ও মাসায়িল, বাংলা ও গণিত।",
+  kitabTitle:"কিতাব বিভাগ",
   kitabDesc:"ধাপে ধাপে আরবি, তাফসীর, হাদীস ও ফিকহ। জামাতসমূহের তালিকা নিচে দেওয়া আছে।",
   examsText:"বার্ষিক পরীক্ষা ২০২৬, দ্বিতীয় সাময়িক ২০২৬, প্রথম সাময়িক ২০২৬",
+  contactRecipients:"অফিস, শ্রেণি শিক্ষিকা, মুহতামিম, হিসাব বিভাগ",
+  donateFunds:"সাধারণ দান, যাকাত, সদকা, এতিম ছাত্রী সহায়তা, ভবন নির্মাণ",
+  donateAmounts:"৫০০, ১,০০০, ৫,০০০, ১০,০০০",
+  donateNote:"নম্বর কপি করে টাকা পাঠান।",
   bkash:"০১৭XXXXXXXX",
   bkashType:"পার্সোনাল",
   nagad:"০১৯XXXXXXXX",
@@ -201,13 +212,13 @@ var teach=(function(){var a=[],i;for(i=1;i<=5;i++)a.push({g:"শিক্ষি�
 function put(id,html){var s=document.createElement("section");s.className="page";s.id="p-"+id;s.innerHTML=html;$("#app").appendChild(s)}
 
 put("home",'<div style="margin:-32px -18px 28px"><div class="hero"><div class="wrap in"><img src="logo.png" alt="মাদ্রাসার লোগো"><div class="tx"><h1 id="heroTitle"></h1><p class="addr" id="heroAddr"></p><p id="heroDesc"></p><div class="btns"><a class="btn" href="#admission">অনলাইনে ভর্তি</a><a class="btn ghost" href="#results">ফলাফল দেখুন</a><a class="btn ghost" href="#donate">দান করুন</a></div></div></div></div></div>'+
-'<div class="grid" style="margin-bottom:28px"><div class="card"><div class="stat" id="stCls"></div>শ্রেণি/জামাত</div><div class="card"><div class="stat" id="stStu"></div>ছাত্রী</div><div class="card"><div class="stat" id="stTeach"></div>শিক্ষক-শিক্ষিকা</div><div class="card"><div class="stat" id="stEst"></div><span id="stEstSub"></span></div></div>'+
+'<div class="grid" style="margin-bottom:28px"><div class="card"><div class="stat" id="stCls"></div><span id="stClsLbl"></span></div><div class="card"><div class="stat" id="stStu"></div><span id="stStuLbl"></span></div><div class="card"><div class="stat" id="stTeach"></div><span id="stTeachLbl"></span></div><div class="card"><div class="stat" id="stEst"></div><span id="stEstSub"></span></div></div>'+
 '<h2>সর্বশেষ নোটিশ</h2><div id="homeNotices"></div><p><a href="#notice">সব নোটিশ দেখুন</a></p>'+
 '<div class="card tint"><h3 id="directorTitleText"></h3><p id="directorMsgText" style="white-space:pre-line"></p></div>');
 
 put("about",'<h2>মাদ্রাসা পরিচিতি</h2><div class="grid"><div class="card"><h3>ইতিহাস</h3><p id="abHist" style="white-space:pre-line"></p></div><div class="card"><h3>লক্ষ্য ও উদ্দেশ্য</h3><ul class="tick" id="abGoals"></ul></div><div class="card"><h3>আমাদের ব্যবস্থা</h3><ul class="tick" id="abFeat"></ul></div><div class="card"><h3>অনুমোদন</h3><p id="abAppr" style="white-space:pre-line"></p><h3 style="margin-top:14px">মুহতামিম (প্রতিষ্ঠাতা পরিচালক)</h3><p>মোবাইল: <b id="abPhone"></b></p></div></div>');
 
-put("classes",'<h2>শিক্ষা বিভাগ</h2><div class="grid"><div class="card"><h3>নূরানী বিভাগ</h3><p id="clNurani" style="white-space:pre-line"></p><p class="small muted">সময়: <span id="clTime"></span></p></div><div class="card"><h3>কিতাব বিভাগ</h3><p id="clKitab" style="white-space:pre-line"></p></div></div><h3 style="margin-top:26px">শ্রেণি/জামাত ও কিতাবসমূহ</h3><div class="card tbl"><table><thead><tr><th>শ্রেণি/জামাত</th><th>কিতাব ও বিষয়</th></tr></thead><tbody id="subjTbl"></tbody></table></div>');
+put("classes",'<h2>শিক্ষা বিভাগ</h2><div class="grid"><div class="card"><h3 id="clNuraniT"></h3><p id="clNurani" style="white-space:pre-line"></p><p class="small muted">সময়: <span id="clTime"></span></p></div><div class="card"><h3 id="clKitabT"></h3><p id="clKitab" style="white-space:pre-line"></p></div></div><h3 style="margin-top:26px">শ্রেণি/জামাত ও কিতাবসমূহ</h3><div class="card tbl"><table><thead><tr><th>শ্রেণি/জামাত</th><th>কিতাব ও বিষয়</th></tr></thead><tbody id="subjTbl"></tbody></table></div>');
 
 put("admission",'<h2>অনলাইন ভর্তি ফরম</h2><p class="muted">মাদ্রাসা অনাবাসিক। অভিভাবক সব তথ্য দিয়ে আবেদন করুন। আবেদন নম্বর দিয়ে পরে অবস্থা দেখা যাবে।</p>'+
 '<form class="f card" id="admForm"><div><label for="a_name">ছাত্রীর নাম *</label><input id="a_name" required></div><div><label for="a_dob">জন্ম তারিখ *</label><input id="a_dob" type="date" required></div>'+
@@ -224,12 +235,12 @@ put("notice",'<h2>নোটিশ বোর্ড</h2><div id="allNotices"></div
 
 put("teachers",'<h2>শিক্ষক-শিক্ষিকা</h2><h3>শিক্ষিকাবৃন্দ</h3><div class="grid" id="tcF"></div><h3 style="margin-top:26px">শিক্ষকবৃন্দ</h3><div class="grid" id="tcM"></div>');
 
-put("contact",'<h2>অভিভাবকের সঙ্গে যোগাযোগ</h2><div class="grid"><div><form class="f card" id="conForm" style="grid-template-columns:1fr"><div><label for="c_name">অভিভাবকের নাম *</label><input id="c_name" required></div><div><label for="c_stu">ছাত্রীর নাম ও শ্রেণি</label><input id="c_stu"></div><div><label for="c_phone">মোবাইল *</label><input id="c_phone" inputmode="numeric" required></div><div><label for="c_to">কার কাছে?</label><select id="c_to"><option>অফিস</option><option>শ্রেণি শিক্ষিকা</option><option>মুহতামিম</option><option>হিসাব বিভাগ</option></select></div><div><label for="c_msg">বার্তা *</label><textarea id="c_msg" required></textarea></div><button class="btn" type="submit" id="conBtn">বার্তা পাঠান</button></form><div id="conOut"></div></div>'+
+put("contact",'<h2>অভিভাবকের সঙ্গে যোগাযোগ</h2><div class="grid"><div><form class="f card" id="conForm" style="grid-template-columns:1fr"><div><label for="c_name">অভিভাবকের নাম *</label><input id="c_name" required></div><div><label for="c_stu">ছাত্রীর নাম ও শ্রেণি</label><input id="c_stu"></div><div><label for="c_phone">মোবাইল *</label><input id="c_phone" inputmode="numeric" required></div><div><label for="c_to">কার কাছে?</label><select id="c_to"></select></div><div><label for="c_msg">বার্তা *</label><textarea id="c_msg" required></textarea></div><button class="btn" type="submit" id="conBtn">বার্তা পাঠান</button></form><div id="conOut"></div></div>'+
 '<div class="card"><h3>সরাসরি যোগাযোগ</h3><p>মুহতামিম (প্রতিষ্ঠাতা পরিচালক):<br><b id="conPhone"></b></p><p>ঠিকানা: <span id="conAddr"></span></p><p class="small muted">ক্লাসের সময়: <span id="conTime"></span></p></div></div>');
 
 put("donate",'<h2>দান ও সদকা</h2><p class="muted">আপনার দান মাদ্রাসার ছাত্রীদের শিক্ষা, ভবন ও এতিম ছাত্রীদের সহায়তায় ব্যবহৃত হবে। আল্লাহ কবুল করুন।</p>'+
 '<div class="grid"><div class="card"><h3>দানের খাত</h3><div class="chips" id="dFund"></div><h3 style="margin-top:18px">পরিমাণ (টাকা)</h3><div class="chips" id="dAmt"></div><div style="margin-top:12px"><label for="d_amt">অন্য পরিমাণ</label><input id="d_amt" inputmode="numeric" placeholder="যেমন: ১০০০"></div></div>'+
-'<div class="card"><h3>যেভাবে দান পাঠাবেন</h3><div class="pay"><span><b>বিকাশ</b> (<span id="dnBkT"></span>)<br><code id="dnBkN"></code></span><button class="btn line cp" id="cpBk" type="button">কপি</button></div><div class="pay"><span><b>নগদ</b> (<span id="dnNgT"></span>)<br><code id="dnNgN"></code></span><button class="btn line cp" id="cpNg" type="button">কপি</button></div><div class="pay"><span><b>ব্যাংক একাউন্ট</b><br><span id="dnBkInfo"></span><br>একাউন্ট নাম: <span id="dnBkAccN"></span><br><code id="dnBkAccNo"></code></span><button class="btn line cp" id="cpBank" type="button">কপি</button></div><p class="small muted" id="cpMsg" aria-live="polite">নম্বর কপি করে টাকা পাঠান।</p></div></div>'+
+'<div class="card"><h3>যেভাবে দান পাঠাবেন</h3><div class="pay"><span><b>বিকাশ</b> (<span id="dnBkT"></span>)<br><code id="dnBkN"></code></span><button class="btn line cp" id="cpBk" type="button">কপি</button></div><div class="pay"><span><b>নগদ</b> (<span id="dnNgT"></span>)<br><code id="dnNgN"></code></span><button class="btn line cp" id="cpNg" type="button">কপি</button></div><div class="pay"><span><b>ব্যাংক একাউন্ট</b><br><span id="dnBkInfo"></span><br>একাউন্ট নাম: <span id="dnBkAccN"></span><br><code id="dnBkAccNo"></code></span><button class="btn line cp" id="cpBank" type="button">কপি</button></div><p class="small muted" id="cpMsg" aria-live="polite"></p></div></div>'+
 '<form class="f card" id="donForm" style="margin-top:16px"><div class="full"><h3>পাঠানোর পর তথ্য জানান</h3><p class="small muted">টাকা পাঠিয়ে লেনদেন আইডি (TrxID) জানালে অফিস মিলিয়ে রশিদ দেবে।</p></div><div><label for="d_name">আপনার নাম (ঐচ্ছিক)</label><input id="d_name"></div><div><label for="d_phone">মোবাইল *</label><input id="d_phone" inputmode="numeric" required></div><div><label for="d_trx">লেনদেন আইডি *</label><input id="d_trx" required></div><div style="align-self:end"><button class="btn brass" type="submit" id="donBtn">তথ্য জমা দিন</button></div></form><div id="donOut"></div>');
 
 put("admin",'<h2>পরিচালনা প্যানেল</h2><div id="adminHost"></div>');
@@ -245,6 +256,15 @@ window.addEventListener("hashchange",route);
 function listHtml(text){
   return String(text||"").split(/\n/).map(function(x){return x.trim()}).filter(Boolean).map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
 }
+function splitCsv(text){
+  return String(text||"").split(/[,،\n]/).map(function(x){return x.trim()}).filter(Boolean);
+}
+
+function chips(id,list,cb){
+  var el=$(id);
+  el.innerHTML=list.map(function(x,i){return '<button type="button" class="chip'+(i===0?" on":"")+'">'+esc(x)+"</button>"}).join("");
+  el.onclick=function(e){var b=e.target.closest(".chip");if(!b)return;$$(".chip",el).forEach(function(c){c.classList.remove("on")});b.classList.add("on");if(cb)cb(b.textContent)};
+}
 
 function applySiteSettings(){
   document.title=SITE.siteName||"মাদ্রাসা পোর্টাল";
@@ -252,7 +272,13 @@ function applySiteSettings(){
   $("#ftName").textContent=SITE.siteName;$("#ftAddr").textContent=SITE.address;
   $("#ftPhone").textContent=SITE.phone;$("#ftTime").textContent=SITE.classTime;
   $("#heroTitle").textContent=SITE.siteName;$("#heroAddr").textContent=SITE.address;$("#heroDesc").textContent=SITE.heroDesc;
+
+  $("#stCls").textContent=SITE.classCountText?SITE.classCountText:(bn(CLASSES.length)+"টি");
+  $("#stClsLbl").textContent=SITE.classCountLabel||"শ্রেণি/জামাত";
   $("#stStu").textContent=SITE.studentCountText||"০";
+  $("#stStuLbl").textContent=SITE.studentCountLabel||"ছাত্রী";
+  $("#stTeach").textContent=SITE.teacherCountText?SITE.teacherCountText:(bn(teach.length)+" জন");
+  $("#stTeachLbl").textContent=SITE.teacherCountLabel||"শিক্ষক-শিক্ষিকা";
   $("#stEst").textContent=SITE.estYear||"২০১৬";
   $("#stEstSub").textContent=SITE.estSub||"প্রতিষ্ঠা সাল";
   $("#directorTitleText").textContent=SITE.directorTitle||"মুহতামিম সাহেবের বাণী";
@@ -264,13 +290,18 @@ function applySiteSettings(){
   $("#abAppr").textContent=SITE.aboutApproval||"";
   $("#abPhone").textContent=SITE.phone||"";
 
+  $("#clNuraniT").textContent=SITE.nuraniTitle||"নূরানী বিভাগ";
   $("#clNurani").textContent=SITE.nuraniDesc||"";
   $("#clTime").textContent=SITE.classTime||"";
+  $("#clKitabT").textContent=SITE.kitabTitle||"কিতাব বিভাগ";
   $("#clKitab").textContent=SITE.kitabDesc||"";
 
   $("#conPhone").textContent=SITE.phone||"";
   $("#conAddr").textContent=SITE.address||"";
   $("#conTime").textContent=SITE.classTime||"";
+  var recList=splitCsv(SITE.contactRecipients);
+  if(!recList.length) recList=["অফিস"];
+  $("#c_to").innerHTML=recList.map(function(x){return "<option>"+esc(x)+"</option>"}).join("");
 
   $("#dnBkT").textContent=SITE.bkashType||"পার্সোনাল";
   $("#dnBkN").textContent=SITE.bkash||"";
@@ -282,8 +313,14 @@ function applySiteSettings(){
   $("#dnBkAccN").textContent=SITE.bankAccName||"";
   $("#dnBkAccNo").textContent=SITE.bankAccNo||"";
   $("#cpBank").dataset.c=en(SITE.bankAccNo||"");
+  $("#cpMsg").textContent=SITE.donateNote||"";
 
-  var exList=String(SITE.examsText||"").split(/[,،\n]/).map(function(x){return x.trim()}).filter(Boolean);
+  var funds=splitCsv(SITE.donateFunds);
+  if(funds.length) chips("#dFund",funds);
+  var amts=splitCsv(SITE.donateAmounts);
+  if(amts.length) chips("#dAmt",amts,function(t){$("#d_amt").value=en(t).replace(/,/g,"")});
+
+  var exList=splitCsv(SITE.examsText);
   if(exList.length) EXAMS=exList;
   $("#r_exam").innerHTML=EXAMS.map(function(x){return "<option>"+esc(x)+"</option>"}).join("");
 
@@ -304,7 +341,7 @@ function tcCard(t){var n=t.n||"নাম যোগ হবে";return '<div class
 function renderTeachers(){
   $("#tcF").innerHTML=teach.filter(function(t){return t.g==="শিক্ষিকা"}).map(tcCard).join("")||'<div class="card muted">কোনো শিক্ষিকার তথ্য নেই।</div>';
   $("#tcM").innerHTML=teach.filter(function(t){return t.g==="শিক্ষক"}).map(tcCard).join("")||'<div class="card muted">কোনো শিক্ষকের তথ্য নেই।</div>';
-  var st=$("#stTeach");if(st)st.textContent=bn(teach.length)+" জন";
+  var st=$("#stTeach");if(st)st.textContent=SITE.teacherCountText?SITE.teacherCountText:(bn(teach.length)+" জন");
 }
 function renderSubj(){
   $("#subjTbl").innerHTML=CLASSES.length?CLASSES.map(function(k){return "<tr><td>"+esc(k)+"</td><td>"+esc((SUBJ[k]||[]).map(function(x){return x.n}).join("، ")||"কিতাব যোগ হবে")+"</td></tr>"}).join(""):'<tr><td colspan="2" class="muted">কোনো শ্রেণি যুক্ত করা হয়নি।</td></tr>';
@@ -314,7 +351,7 @@ function refreshClasses(){
   opts=CLASSES.map(function(c){return "<option>"+esc(c)+"</option>"}).join("");
   $("#a_cls").innerHTML=opts;$("#r_cls").innerHTML=opts;
   renderSubj();
-  var e=$("#stCls");if(e)e.textContent=bn(CLASSES.length)+"টি";
+  var e=$("#stCls");if(e)e.textContent=SITE.classCountText?SITE.classCountText:(bn(CLASSES.length)+"টি");
 }
 applySiteSettings();renderNotices();renderTeachers();refreshClasses();
 
@@ -417,12 +454,9 @@ $("#conForm").addEventListener("submit",function(e){e.preventDefault();
   }).finally(function(){btn.disabled=false;btn.textContent="বার্তা পাঠান"});
 });
 
-function chips(id,list,cb){var el=$(id);el.innerHTML=list.map(function(x,i){return '<button type="button" class="chip'+(i===0?" on":"")+'">'+esc(x)+"</button>"}).join("");
-  el.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;$$(".chip",el).forEach(function(c){c.classList.remove("on")});b.classList.add("on");if(cb)cb(b.textContent)})}
-chips("#dFund",["সাধারণ দান","যাকাত","সদকা","এতিম ছাত্রী সহায়তা","ভবন নির্মাণ"]);
-chips("#dAmt",["৫০০","১,০০০","৫,০০০","১০,০০০"],function(t){$("#d_amt").value=en(t).replace(/,/g,"")});
 $$(".cp").forEach(function(b){b.addEventListener("click",function(){var m=$("#cpMsg");
   try{navigator.clipboard.writeText(b.dataset.c).then(function(){m.textContent="নম্বর কপি হয়েছে।"},function(){m.textContent="কপি হয়নি। নম্বরটি হাতে লিখে নিন।"})}catch(x){m.textContent="কপি হয়নি। নম্বরটি হাতে লিখে নিন।"}})});
+
 $("#donForm").addEventListener("submit",function(e){e.preventDefault();
   var fundEl=$("#dFund .chip.on");
   var d={fund:fundEl?fundEl.textContent:"সাধারণ দান",amt:en($("#d_amt").value).trim()||"—",name:$("#d_name").value.trim()||"নাম প্রকাশে অনিচ্ছুক",phone:en($("#d_phone").value).trim(),trx:$("#d_trx").value.trim(),d:today(),createdAt:firebase.firestore.FieldValue.serverTimestamp()};
@@ -752,27 +786,41 @@ function adminView(){
     '<div class="full"><label for="s_ad">ঠিকানা</label><input id="s_ad" value="'+val("address")+'"></div>'+
     '<div class="full"><label for="s_tm">ক্লাসের সময়</label><input id="s_tm" value="'+val("classTime")+'"></div>'+
     '<div class="full"><label for="s_hd">হোমপেজের মূল বিবরণ / স্লোগান</label><textarea id="s_hd">'+esc(SITE.heroDesc||"")+'</textarea></div>'+
-    '<div><label for="s_sc">হোমপেজে ছাত্রী সংখ্যা</label><input id="s_sc" placeholder="যেমন: ২৫০+" value="'+val("studentCountText")+'"></div>'+
-    '<div><label for="s_ey">প্রতিষ্ঠা সাল</label><input id="s_ey" value="'+val("estYear")+'"></div>'+
-    '<div class="full"><label for="s_es">প্রতিষ্ঠা সালের নিচের লেখা</label><input id="s_es" value="'+val("estSub")+'"></div>'+
-    '<div class="full"><label for="s_dt">বাণীর শিরোনাম</label><input id="s_dt" value="'+val("directorTitle")+'"></div>'+
-    '<div class="full"><label for="s_dm">মুহতামিম সাহেবের বাণী</label><textarea id="s_dm">'+esc(SITE.directorMsg||"")+'</textarea></div>'+
 
-    '<div class="st-sec"><h3>যোগাযোগ ও সোশ্যাল লিংক (নিচের বাটন)</h3></div>'+
+    '<div class="st-sec"><h3>হোমপেজের ৪টি পরিসংখ্যান কার্ড</h3><p class="small muted">শ্রেণি ও শিক্ষক-শিক্ষিকার সংখ্যা খালি রাখলে তালিকা থেকে অটো হিসাব হবে; আর নিজের মতো লিখলে সেটাই দেখাবে।</p></div>'+
+    '<div><label for="s_cct">শ্রেণি/জামাত সংখ্যা (যেমন: ৮টি)</label><input id="s_cct" placeholder="খালি রাখলে অটো দেখাবে" value="'+val("classCountText")+'"></div>'+
+    '<div><label for="s_ccl">শ্রেণি কার্ডের নিচের লেখা</label><input id="s_ccl" value="'+val("classCountLabel")+'"></div>'+
+    '<div><label for="s_sc">ছাত্রী সংখ্যা (যেমন: ২৫০+)</label><input id="s_sc" value="'+val("studentCountText")+'"></div>'+
+    '<div><label for="s_scl">ছাত্রী কার্ডের নিচের লেখা</label><input id="s_scl" value="'+val("studentCountLabel")+'"></div>'+
+    '<div><label for="s_tct">শিক্ষক-শিক্ষিকা সংখ্যা (যেমন: ১৫ জন)</label><input id="s_tct" placeholder="খালি রাখলে অটো দেখাবে" value="'+val("teacherCountText")+'"></div>'+
+    '<div><label for="s_tcl">শিক্ষক কার্ডের নিচের লেখা</label><input id="s_tcl" value="'+val("teacherCountLabel")+'"></div>'+
+    '<div><label for="s_ey">প্রতিষ্ঠা সাল</label><input id="s_ey" value="'+val("estYear")+'"></div>'+
+    '<div><label for="s_es">প্রতিষ্ঠা সালের নিচের লেখা</label><input id="s_es" value="'+val("estSub")+'"></div>'+
+
+    '<div class="st-sec"><h3>মুহতামিম সাহেবের বাণী</h3></div>'+
+    '<div class="full"><label for="s_dt">বাণীর শিরোনাম</label><input id="s_dt" value="'+val("directorTitle")+'"></div>'+
+    '<div class="full"><label for="s_dm">বাণীর লেখা</label><textarea id="s_dm">'+esc(SITE.directorMsg||"")+'</textarea></div>'+
+
+    '<div class="st-sec"><h3>যোগাযোগ ও সোশ্যাল লিংক</h3></div>'+
     '<div class="full"><label for="s_fb">ফেসবুক পেজের লিংক</label><input id="s_fb" type="url" placeholder="https://www.facebook.com/yourpage" value="'+val("fbUrl")+'"></div>'+
     '<div><label for="s_em">মাদ্রাসার ইমেইল</label><input id="s_em" type="email" placeholder="madrasa@gmail.com" value="'+val("email")+'"></div>'+
     '<div><label for="s_wa">হোয়াটসঅ্যাপ নম্বর</label><input id="s_wa" inputmode="numeric" value="'+val("whatsapp")+'"></div>'+
+    '<div class="full"><label for="s_cr">যোগাযোগ ফরমে "কার কাছে?" তালিকা (কমা দিয়ে)</label><input id="s_cr" value="'+val("contactRecipients")+'"></div>'+
 
     '<div class="st-sec"><h3>মাদ্রাসা পরিচিতি ও শিক্ষা বিভাগ</h3></div>'+
     '<div class="full"><label for="s_ah">ইতিহাস</label><textarea id="s_ah">'+esc(SITE.aboutHistory||"")+'</textarea></div>'+
     '<div class="full"><label for="s_ag">লক্ষ্য ও উদ্দেশ্য (প্রতি লাইনে একটি পয়েন্ট)</label><textarea id="s_ag">'+esc(SITE.aboutGoals||"")+'</textarea></div>'+
     '<div class="full"><label for="s_af">আমাদের ব্যবস্থা (প্রতি লাইনে একটি পয়েন্ট)</label><textarea id="s_af">'+esc(SITE.aboutFeatures||"")+'</textarea></div>'+
     '<div class="full"><label for="s_aa">অনুমোদন / বোর্ড তথ্য</label><textarea id="s_aa">'+esc(SITE.aboutApproval||"")+'</textarea></div>'+
-    '<div class="full"><label for="s_nd">নূরানী বিভাগের বিবরণ</label><textarea id="s_nd">'+esc(SITE.nuraniDesc||"")+'</textarea></div>'+
-    '<div class="full"><label for="s_kd">কিতাব বিভাগের বিবরণ</label><textarea id="s_kd">'+esc(SITE.kitabDesc||"")+'</textarea></div>'+
+    '<div><label for="s_nt">প্রথম বিভাগের নাম</label><input id="s_nt" value="'+val("nuraniTitle")+'"></div>'+
+    '<div><label for="s_kt">দ্বিতীয় বিভাগের নাম</label><input id="s_kt" value="'+val("kitabTitle")+'"></div>'+
+    '<div class="full"><label for="s_nd">প্রথম বিভাগের বিবরণ</label><textarea id="s_nd">'+esc(SITE.nuraniDesc||"")+'</textarea></div>'+
+    '<div class="full"><label for="s_kd">দ্বিতীয় বিভাগের বিবরণ</label><textarea id="s_kd">'+esc(SITE.kitabDesc||"")+'</textarea></div>'+
     '<div class="full"><label for="s_ex">পরীক্ষার নামসমূহ (কমা দিয়ে আলাদা করুন)</label><input id="s_ex" value="'+val("examsText")+'"></div>'+
 
-    '<div class="st-sec"><h3>দান ও সদকা (পেমেন্ট নম্বরসমূহ)</h3></div>'+
+    '<div class="st-sec"><h3>দান ও সদকা (খাত, পরিমাণ ও পেমেন্ট নম্বর)</h3></div>'+
+    '<div class="full"><label for="s_df">দানের খাতসমূহ (কমা দিয়ে)</label><input id="s_df" value="'+val("donateFunds")+'"></div>'+
+    '<div class="full"><label for="s_da">দানের নির্ধারিত অংক (কমা দিয়ে)</label><input id="s_da" value="'+val("donateAmounts")+'"></div>'+
     '<div><label for="s_bkn">বিকাশ নম্বর</label><input id="s_bkn" value="'+val("bkash")+'"></div>'+
     '<div><label for="s_bkt">বিকাশ ধরন (পার্সোনাল/মার্চেন্ট)</label><input id="s_bkt" value="'+val("bkashType")+'"></div>'+
     '<div><label for="s_ngn">নগদ নম্বর</label><input id="s_ngn" value="'+val("nagad")+'"></div>'+
@@ -780,6 +828,7 @@ function adminView(){
     '<div class="full"><label for="s_bi">ব্যাংকের নাম ও শাখা</label><input id="s_bi" value="'+val("bankInfo")+'"></div>'+
     '<div><label for="s_ban">ব্যাংক একাউন্টের নাম</label><input id="s_ban" value="'+val("bankAccName")+'"></div>'+
     '<div><label for="s_bao">ব্যাংক একাউন্ট নম্বর</label><input id="s_bao" value="'+val("bankAccNo")+'"></div>'+
+    '<div class="full"><label for="s_dn">পেমেন্ট বক্সের নিচের নোট</label><input id="s_dn" value="'+val("donateNote")+'"></div>'+
 
     '<div class="full"><button class="btn" type="submit" id="st_sv">সব তথ্য সংরক্ষণ করুন</button></div></form><div id="stOut"></div>';
 
@@ -789,7 +838,12 @@ function adminView(){
       SITE.address=$("#s_ad").value.trim();
       SITE.classTime=$("#s_tm").value.trim();
       SITE.heroDesc=$("#s_hd").value.trim();
+      SITE.classCountText=$("#s_cct").value.trim();
+      SITE.classCountLabel=$("#s_ccl").value.trim()||"শ্রেণি/জামাত";
       SITE.studentCountText=$("#s_sc").value.trim();
+      SITE.studentCountLabel=$("#s_scl").value.trim()||"ছাত্রী";
+      SITE.teacherCountText=$("#s_tct").value.trim();
+      SITE.teacherCountLabel=$("#s_tcl").value.trim()||"শিক্ষক-শিক্ষিকা";
       SITE.estYear=$("#s_ey").value.trim();
       SITE.estSub=$("#s_es").value.trim();
       SITE.directorTitle=$("#s_dt").value.trim()||"মুহতামিম সাহেবের বাণী";
@@ -797,13 +851,18 @@ function adminView(){
       SITE.fbUrl=$("#s_fb").value.trim();
       SITE.email=$("#s_em").value.trim();
       SITE.whatsapp=en($("#s_wa").value).trim()||"01747273835";
+      SITE.contactRecipients=$("#s_cr").value.trim();
       SITE.aboutHistory=$("#s_ah").value.trim();
       SITE.aboutGoals=$("#s_ag").value.trim();
       SITE.aboutFeatures=$("#s_af").value.trim();
       SITE.aboutApproval=$("#s_aa").value.trim();
+      SITE.nuraniTitle=$("#s_nt").value.trim()||"নূরানী বিভাগ";
+      SITE.kitabTitle=$("#s_kt").value.trim()||"কিতাব বিভাগ";
       SITE.nuraniDesc=$("#s_nd").value.trim();
       SITE.kitabDesc=$("#s_kd").value.trim();
       SITE.examsText=$("#s_ex").value.trim();
+      SITE.donateFunds=$("#s_df").value.trim();
+      SITE.donateAmounts=$("#s_da").value.trim();
       SITE.bkash=$("#s_bkn").value.trim();
       SITE.bkashType=$("#s_bkt").value.trim();
       SITE.nagad=$("#s_ngn").value.trim();
@@ -811,6 +870,7 @@ function adminView(){
       SITE.bankInfo=$("#s_bi").value.trim();
       SITE.bankAccName=$("#s_ban").value.trim();
       SITE.bankAccNo=$("#s_bao").value.trim();
+      SITE.donateNote=$("#s_dn").value.trim();
 
       var btn=$("#st_sv");btn.disabled=true;btn.textContent="সংরক্ষণ হচ্ছে...";
       saveSiteSettings().then(function(){
