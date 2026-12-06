@@ -174,6 +174,7 @@ var SITE={
   studentCountText:"২৫০+",
   estYear:"২০১৬",
   estSub:"প্রতিষ্ঠা সাল (১৪৩৭ হিজরি)",
+  directorTitle:"মুহতামিম সাহেবের বাণী",
   directorMsg:"আমাদের লক্ষ্য প্রতিটি বোনকে ইলম, আদব ও চরিত্রে গড়ে তোলা।",
   aboutHistory:"মাদ্রাসাটি ২০১৬ খ্রিষ্টাব্দ (১৪৩৭ হিজরি) সালে হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেটে প্রতিষ্ঠিত হয়।",
   aboutGoals:"আদর্শ দ্বীনি ও নৈতিক শিক্ষার সমন্বয়\nচরিত্র গঠন ও পর্দার পরিবেশ\nদক্ষ মহিলা আলিমা তৈরি",
@@ -202,7 +203,7 @@ function put(id,html){var s=document.createElement("section");s.className="page"
 put("home",'<div style="margin:-32px -18px 28px"><div class="hero"><div class="wrap in"><img src="logo.png" alt="মাদ্রাসার লোগো"><div class="tx"><h1 id="heroTitle"></h1><p class="addr" id="heroAddr"></p><p id="heroDesc"></p><div class="btns"><a class="btn" href="#admission">অনলাইনে ভর্তি</a><a class="btn ghost" href="#results">ফলাফল দেখুন</a><a class="btn ghost" href="#donate">দান করুন</a></div></div></div></div></div>'+
 '<div class="grid" style="margin-bottom:28px"><div class="card"><div class="stat" id="stCls"></div>শ্রেণি/জামাত</div><div class="card"><div class="stat" id="stStu"></div>ছাত্রী</div><div class="card"><div class="stat" id="stTeach"></div>শিক্ষক-শিক্ষিকা</div><div class="card"><div class="stat" id="stEst"></div><span id="stEstSub"></span></div></div>'+
 '<h2>সর্বশেষ নোটিশ</h2><div id="homeNotices"></div><p><a href="#notice">সব নোটিশ দেখুন</a></p>'+
-'<div class="card tint"><h3>মুহতামিমা/পরিচালকের বাণী</h3><p id="directorMsgText" style="white-space:pre-line"></p></div>');
+'<div class="card tint"><h3 id="directorTitleText"></h3><p id="directorMsgText" style="white-space:pre-line"></p></div>');
 
 put("about",'<h2>মাদ্রাসা পরিচিতি</h2><div class="grid"><div class="card"><h3>ইতিহাস</h3><p id="abHist" style="white-space:pre-line"></p></div><div class="card"><h3>লক্ষ্য ও উদ্দেশ্য</h3><ul class="tick" id="abGoals"></ul></div><div class="card"><h3>আমাদের ব্যবস্থা</h3><ul class="tick" id="abFeat"></ul></div><div class="card"><h3>অনুমোদন</h3><p id="abAppr" style="white-space:pre-line"></p><h3 style="margin-top:14px">মুহতামিম (প্রতিষ্ঠাতা পরিচালক)</h3><p>মোবাইল: <b id="abPhone"></b></p></div></div>');
 
@@ -223,7 +224,7 @@ put("notice",'<h2>নোটিশ বোর্ড</h2><div id="allNotices"></div
 
 put("teachers",'<h2>শিক্ষক-শিক্ষিকা</h2><h3>শিক্ষিকাবৃন্দ</h3><div class="grid" id="tcF"></div><h3 style="margin-top:26px">শিক্ষকবৃন্দ</h3><div class="grid" id="tcM"></div>');
 
-put("contact",'<h2>অভিভাবকের সঙ্গে যোগাযোগ</h2><div class="grid"><div><form class="f card" id="conForm" style="grid-template-columns:1fr"><div><label for="c_name">অভিভাবকের নাম *</label><input id="c_name" required></div><div><label for="c_stu">ছাত্রীর নাম ও শ্রেণি</label><input id="c_stu"></div><div><label for="c_phone">মোবাইল *</label><input id="c_phone" inputmode="numeric" required></div><div><label for="c_to">কার কাছে?</label><select id="c_to"><option>অফিস</option><option>শ্রেণি শিক্ষিকা</option><option>মুহতামিমা</option><option>হিসাব বিভাগ</option></select></div><div><label for="c_msg">বার্তা *</label><textarea id="c_msg" required></textarea></div><button class="btn" type="submit" id="conBtn">বার্তা পাঠান</button></form><div id="conOut"></div></div>'+
+put("contact",'<h2>অভিভাবকের সঙ্গে যোগাযোগ</h2><div class="grid"><div><form class="f card" id="conForm" style="grid-template-columns:1fr"><div><label for="c_name">অভিভাবকের নাম *</label><input id="c_name" required></div><div><label for="c_stu">ছাত্রীর নাম ও শ্রেণি</label><input id="c_stu"></div><div><label for="c_phone">মোবাইল *</label><input id="c_phone" inputmode="numeric" required></div><div><label for="c_to">কার কাছে?</label><select id="c_to"><option>অফিস</option><option>শ্রেণি শিক্ষিকা</option><option>মুহতামিম</option><option>হিসাব বিভাগ</option></select></div><div><label for="c_msg">বার্তা *</label><textarea id="c_msg" required></textarea></div><button class="btn" type="submit" id="conBtn">বার্তা পাঠান</button></form><div id="conOut"></div></div>'+
 '<div class="card"><h3>সরাসরি যোগাযোগ</h3><p>মুহতামিম (প্রতিষ্ঠাতা পরিচালক):<br><b id="conPhone"></b></p><p>ঠিকানা: <span id="conAddr"></span></p><p class="small muted">ক্লাসের সময়: <span id="conTime"></span></p></div></div>');
 
 put("donate",'<h2>দান ও সদকা</h2><p class="muted">আপনার দান মাদ্রাসার ছাত্রীদের শিক্ষা, ভবন ও এতিম ছাত্রীদের সহায়তায় ব্যবহৃত হবে। আল্লাহ কবুল করুন।</p>'+
@@ -254,6 +255,7 @@ function applySiteSettings(){
   $("#stStu").textContent=SITE.studentCountText||"০";
   $("#stEst").textContent=SITE.estYear||"২০১৬";
   $("#stEstSub").textContent=SITE.estSub||"প্রতিষ্ঠা সাল";
+  $("#directorTitleText").textContent=SITE.directorTitle||"মুহতামিম সাহেবের বাণী";
   $("#directorMsgText").textContent=SITE.directorMsg||"";
 
   $("#abHist").textContent=SITE.aboutHistory||"";
@@ -753,7 +755,8 @@ function adminView(){
     '<div><label for="s_sc">হোমপেজে ছাত্রী সংখ্যা</label><input id="s_sc" placeholder="যেমন: ২৫০+" value="'+val("studentCountText")+'"></div>'+
     '<div><label for="s_ey">প্রতিষ্ঠা সাল</label><input id="s_ey" value="'+val("estYear")+'"></div>'+
     '<div class="full"><label for="s_es">প্রতিষ্ঠা সালের নিচের লেখা</label><input id="s_es" value="'+val("estSub")+'"></div>'+
-    '<div class="full"><label for="s_dm">মুহতামিমা/পরিচালকের বাণী</label><textarea id="s_dm">'+esc(SITE.directorMsg||"")+'</textarea></div>'+
+    '<div class="full"><label for="s_dt">বাণীর শিরোনাম</label><input id="s_dt" value="'+val("directorTitle")+'"></div>'+
+    '<div class="full"><label for="s_dm">মুহতামিম সাহেবের বাণী</label><textarea id="s_dm">'+esc(SITE.directorMsg||"")+'</textarea></div>'+
 
     '<div class="st-sec"><h3>যোগাযোগ ও সোশ্যাল লিংক (নিচের বাটন)</h3></div>'+
     '<div class="full"><label for="s_fb">ফেসবুক পেজের লিংক</label><input id="s_fb" type="url" placeholder="https://www.facebook.com/yourpage" value="'+val("fbUrl")+'"></div>'+
@@ -789,6 +792,7 @@ function adminView(){
       SITE.studentCountText=$("#s_sc").value.trim();
       SITE.estYear=$("#s_ey").value.trim();
       SITE.estSub=$("#s_es").value.trim();
+      SITE.directorTitle=$("#s_dt").value.trim()||"মুহতামিম সাহেবের বাণী";
       SITE.directorMsg=$("#s_dm").value.trim();
       SITE.fbUrl=$("#s_fb").value.trim();
       SITE.email=$("#s_em").value.trim();
