@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f8fb;--surface:#fff;--ink:#14262f;--muted:#566a75;--green:#066092;--green-d:#00283a;--on-brand:#fff;--brass:#00283a;--on-brass:#fff;--line:#d5e2ea;--soft:#e4f0f7;--bad:#a3342b;--ok:#1b7a55;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1820;--surface:#12232e;--ink:#e6eff4;--muted:#9ab0bc;--green:#5db4e3;--green-d:#0d3d5a;--on-brand:#04202f;--brass:#8fd0f2;--on-brass:#04202f;--line:#223a49;--soft:#16303f;--bad:#ef8a80;--ok:#6fd0a0;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1820;--surface:#12232e;--ink:#e6eff4;--muted:#9ab0bc;--green:#5db4e3;--green-d:#0d3d5a;--on-brand:#04202f;--brass:#8fd0f2;--on-brass:#04202f;--line:#223a49;--soft:#16303f;--bad:#ef8a80;--ok:#6fd0a0;color-scheme:dark}
+:root{--bg:#f3f8fb;--surface:#fff;--ink:#14262f;--muted:#566a75;--green:#066092;--green-d:#00283a;--on-brand:#fff;--brass:#00283a;--on-brass:#fff;--line:#d5e2ea;--soft:#e4f0f7;--bad:#a3342b;--ok:#1b7a55;--shadow:0 8px 22px rgba(6,96,146,.08);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1820;--surface:#12232e;--ink:#e6eff4;--muted:#9ab0bc;--green:#5db4e3;--green-d:#0d3d5a;--on-brand:#04202f;--brass:#8fd0f2;--on-brass:#04202f;--line:#223a49;--soft:#16303f;--bad:#ef8a80;--ok:#6fd0a0;--shadow:0 10px 26px rgba(0,0,0,.32);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1820;--surface:#12232e;--ink:#e6eff4;--muted:#9ab0bc;--green:#5db4e3;--green-d:#0d3d5a;--on-brand:#04202f;--brass:#8fd0f2;--on-brass:#04202f;--line:#223a49;--soft:#16303f;--bad:#ef8a80;--ok:#6fd0a0;--shadow:0 10px 26px rgba(0,0,0,.32);color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Hind Siliguri",system-ui,sans-serif}
@@ -22,41 +22,49 @@ a{color:var(--green)}
 code{font-family:inherit}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softPop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-header{background:var(--surface);color:var(--ink);border-bottom:3px solid var(--green);position:sticky;top:0;z-index:5}
+header{background:var(--surface);color:var(--ink);border-bottom:3px solid var(--green);position:sticky;top:0;z-index:5;box-shadow:0 2px 12px rgba(0,0,0,.04)}
 .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
 .logo{display:flex;align-items:center;gap:10px;color:var(--green-d);text-decoration:none;margin-right:auto}
 .logo b{color:var(--green);font-weight:700;font-size:1.2rem;line-height:1.2}
 .logo small{display:block;color:var(--muted);font-size:.78rem;font-weight:400}
 .mark{width:54px;height:54px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}.mark img{width:100%;height:100%;object-fit:contain}
 nav{display:flex;gap:3px;flex-wrap:wrap}
-nav a{color:var(--ink);text-decoration:none;padding:6px 11px;border-radius:8px;font-size:.95rem;font-weight:500}
+nav a{color:var(--ink);text-decoration:none;padding:6px 11px;border-radius:8px;font-size:.95rem;font-weight:500;transition:background-color .2s ease,color .2s ease,transform .18s ease}
 nav a:hover,nav a.on{background:var(--soft);color:var(--green)}
 nav a.don{background:var(--green);color:var(--on-brand);font-weight:600}
 nav a.don:hover,nav a.don.on{background:var(--green-d);color:#fff}
 
-.page{display:none;padding:32px 0 56px}.page.on{display:block}
-.hero{background:linear-gradient(115deg,var(--soft),var(--surface) 55%,var(--soft));color:var(--ink);padding:40px 0;border-bottom:1px solid var(--line)}.hero .in{display:flex;align-items:center;gap:32px;flex-wrap:wrap}.hero img{width:190px;max-width:42vw;height:auto;border-radius:14px;background:#fff}.hero .tx{flex:1;min-width:260px}.hero h1{color:var(--green);font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:.2em}.addr{font-weight:600;margin:0 0 4px}
+.page{display:none;padding:32px 0 56px}.page.on{display:block;animation:fadeUp .35s cubic-bezier(.22,1,.36,1)}
+.hero{background:linear-gradient(115deg,var(--soft),var(--surface) 55%,var(--soft));color:var(--ink);padding:40px 0;border-bottom:1px solid var(--line)}.hero .in{display:flex;align-items:center;gap:32px;flex-wrap:wrap}.hero img{width:190px;max-width:42vw;height:auto;border-radius:14px;background:#fff;box-shadow:var(--shadow);animation:softPop .55s cubic-bezier(.22,1,.36,1)}.hero .tx{flex:1;min-width:260px;animation:fadeUp .5s cubic-bezier(.22,1,.36,1)}.hero h1{color:var(--green);font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:.2em}.addr{font-weight:600;margin:0 0 4px}
 .hero p{max-width:640px;margin:0 0 18px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;font-size:inherit;line-height:1.5;font-weight:600;padding:10px 20px;border-radius:10px;background:var(--green);color:var(--on-brand);text-decoration:none}
-.btn:hover{background:var(--green-d);color:#fff}
-.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;cursor:pointer;font-family:inherit;font-size:inherit;line-height:1.5;font-weight:600;padding:10px 20px;border-radius:10px;background:var(--green);color:var(--on-brand);text-decoration:none;transition:background-color .2s ease,color .2s ease,transform .18s ease,box-shadow .2s ease}
+.btn:hover{background:var(--green-d);color:#fff;transform:translateY(-1px);box-shadow:0 4px 12px rgba(6,96,146,.18)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
 .btn.brass{background:var(--green);color:var(--on-brand)}
 .btn.brass:hover{background:var(--green-d);color:#fff}
 .btn.ghost{background:transparent;border:2px solid var(--green);color:var(--green)}
 .btn.ghost:hover{background:var(--soft);color:var(--green-d)}
 .btn.line{background:transparent;color:var(--green);border:2px solid var(--green)}
 .btn.line:hover{background:var(--soft)}
+.btn.sm{padding:4px 12px;font-size:.88rem;border-radius:8px}
+.btn.wa{background:#128c7e;color:#fff;border:0}.btn.wa:hover{background:#0b6b5f;color:#fff}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card.hover:hover,.tc:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--green)}
 .card.tint{background:var(--soft)}
 .stat{font-weight:700;font-size:2rem;color:var(--green);line-height:1.2}
 .muted{color:var(--muted)}.small{font-size:.9rem}
 ul.tick{padding-left:0;list-style:none;margin:0}ul.tick li{padding-left:24px;position:relative;margin:4px 0}
 ul.tick li::before{content:"";position:absolute;left:4px;top:.7em;width:8px;height:8px;border-radius:50%;background:var(--green)}
-.note-item{border-left:4px solid var(--green);background:var(--surface);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 12px}
+.note-item{border-left:4px solid var(--green);background:var(--surface);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 12px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:transform .2s ease,box-shadow .2s ease}
+.note-item:hover{transform:translateX(2px);box-shadow:var(--shadow)}
 .note-item time{font-size:.85rem;color:var(--muted)}
 .tag{display:inline-block;font-size:.8rem;font-weight:500;padding:1px 10px;border-radius:99px;background:var(--soft);color:var(--green);margin-left:6px}
 
@@ -64,9 +72,10 @@ form.f{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,
 .f .full{grid-column:1/-1}
 label{display:block;font-weight:600;font-size:.95rem;margin-bottom:3px}
 input,select,textarea,button{font-family:inherit}
-input,select,textarea{width:100%;font-family:inherit;font-size:inherit;font-weight:400;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+input,select,textarea{width:100%;font-family:inherit;font-size:inherit;font-weight:400;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);transition:border-color .2s ease}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
 textarea{min-height:100px;resize:vertical}
-.msg{border-radius:12px;padding:14px 16px;margin-top:16px;background:var(--soft);border:1px solid var(--line)}
+.msg{border-radius:12px;padding:14px 16px;margin-top:16px;background:var(--soft);border:1px solid var(--line);animation:fadeUp .28s ease}
 .msg.err{background:transparent;border-color:var(--bad);color:var(--bad)}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:420px}
@@ -76,10 +85,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .pill{display:inline-block;padding:1px 12px;border-radius:99px;font-size:.88rem;font-weight:600}
 .pill.ok{background:var(--soft);color:var(--ok)}.pill.no{background:transparent;border:1px solid var(--bad);color:var(--bad)}
 .seg{display:inline-flex;border:1.5px solid var(--green);border-radius:10px;overflow:hidden}
-.seg button{border:0;background:transparent;color:var(--green);font-family:inherit;font-size:inherit;font-weight:500;padding:4px 14px;cursor:pointer}
+.seg button{border:0;background:transparent;color:var(--green);font-family:inherit;font-size:inherit;font-weight:500;padding:4px 14px;cursor:pointer;transition:background-color .18s ease,color .18s ease}
 .seg button.on{background:var(--green);color:var(--on-brand);font-weight:600}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:inherit;font-weight:500;padding:5px 14px;border-radius:99px;cursor:pointer}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:inherit;font-weight:500;padding:5px 14px;border-radius:99px;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .15s ease}
+.chip:hover{border-color:var(--green)}
 .chip.on{background:var(--green);border-color:var(--green);color:var(--on-brand);font-weight:600}
 .pay{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
 .pay:last-child{border:0}.pay code{font-size:1.05rem;font-weight:600;letter-spacing:.5px}
@@ -88,10 +98,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .admin-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .st-sec{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);grid-column:1/-1}
 .st-sec h3{margin-bottom:0;color:var(--green)}
+.abs-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.abs-row:last-child{border-bottom:0}
+.code-badge{display:inline-block;padding:2px 10px;border-radius:8px;background:var(--soft);border:1px dashed var(--green);font-weight:700;letter-spacing:.8px;color:var(--green)}
 footer{background:var(--green-d);color:#d6e3da;padding:28px 0;font-size:.92rem}
 footer a{color:#f2d98e}
 .f-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.f-cta a{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-size:.9rem;font-weight:500}
+.f-cta a{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-size:.9rem;font-weight:500;transition:background-color .2s ease,border-color .2s ease}
 .f-cta a:hover{background:var(--green);border-color:var(--green);color:#fff}
 </style>
 </head>
@@ -127,6 +140,8 @@ footer a{color:#f2d98e}
 (function(){
 "use strict";
 
+var SUPER_ADMIN_EMAIL = "fardausahmad203@gmail.com";
+
 var firebaseConfig = {
   apiKey: "AIzaSyCqpfspvqiNS81N7VU_GE--WL7Kkius0oc",
   authDomain: "united-embassy-450414-p6.firebaseapp.com",
@@ -138,12 +153,23 @@ var firebaseConfig = {
 };
 
 var fbReady = Boolean(firebaseConfig.apiKey && typeof firebase !== "undefined");
-var auth = null, db = null, currentUser = null;
+var auth = null, db = null, secAuth = null;
+var currentUser = null, userRole = "", staffProfile = null, authDeniedMsg = "";
+
 if(fbReady){
   firebase.initializeApp(firebaseConfig);
   auth = firebase.auth();
   db = firebase.firestore();
   try{if(location.protocol!=="file:" && firebase.analytics) firebase.analytics()}catch(e){}
+}
+
+function getSecAuth(){
+  if(secAuth) return secAuth;
+  var found=null,apps=firebase.apps||[];
+  for(var i=0;i<apps.length;i++){if(apps[i].name==="secondary"){found=apps[i];break}}
+  var app = found || firebase.initializeApp(firebaseConfig, "secondary");
+  secAuth = app.auth();
+  return secAuth;
 }
 
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -152,6 +178,31 @@ function bn(n){return String(n).replace(/\d/g,function(d){return D[d]})}
 function en(s){return String(s).replace(/[০-৯]/g,function(d){return D.indexOf(d)})}
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":String(s);return d.innerHTML}
 function today(){return new Date().toLocaleDateString("bn-BD",{year:"numeric",month:"long",day:"numeric"})}
+
+function cleanPhone(p){
+  var d=en(String(p||"")).replace(/\D/g,"");
+  if(d.indexOf("880")===0 && d.length===13) d=d.slice(2);
+  return d;
+}
+function telUrl(p){var d=cleanPhone(p);return d?"tel:"+d:""}
+function waUrl(p,text){
+  var d=cleanPhone(p);if(!d)return "";
+  if(d.charAt(0)==="0") d="88"+d;
+  else if(d.indexOf("88")!==0) d="88"+d;
+  return "https://wa.me/"+d+(text?"?text="+encodeURIComponent(text):"");
+}
+function codeToAuth(raw){
+  var c=en(String(raw||"")).trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+  return {clean:c,email:"staff_"+c.toLowerCase()+"@jamia-att.local",pass:"JM#Att!"+c+"$26"};
+}
+function genTeacherCode(){
+  var chars="23456789ABCDEFGHJKLMNPQRSTUVWXYZ",out="JM-";
+  for(var i=0;i<6;i++) out+=chars.charAt(Math.floor(Math.random()*chars.length));
+  return out;
+}
+function isSuperAdmin(user){
+  return Boolean(user && (user.email||"").toLowerCase()===SUPER_ADMIN_EMAIL.toLowerCase());
+}
 
 var CLS0=["নূরানী","ইবতিদাইয়্যাহ","মুতাওয়াসসিতাহ","সানাবিয়্যাহ আম্মাহ","সানাবিয়্যাহ খাসসাহ","ফযীলত (মিশকাত জামাত)"];
 var SUBJ_D={"নূরানী":"কুরআন তিলাওয়াত:100,দুআ ও মাসায়িল:100,বাংলা:100,গণিত:100","ইবতিদাইয়্যাহ":"কুরআন ও তাজবীদ:100,আরবি:100,বাংলা:100,গণিত:100,দ্বীনিয়্যাত:100","মুতাওয়াসসিতাহ":"আরবি ভাষা:100,নাহু:100,ফিকহ:100,বাংলা:100","সানাবিয়্যাহ আম্মাহ":"নাহু:100,সরফ:100,ফিকহ:100,আরবি সাহিত্য:100,বাংলা:100","সানাবিয়্যাহ খাসসাহ":"তাফসীর:100,হাদীস:100,ফিকহ:100,আরবি সাহিত্য:100","ফযীলত (মিশকাত জামাত)":"মিশকাত শরীফ:100,উসূলুল হাদীস:100,ফিকহ:100,আরবি সাহিত্য:100"};
@@ -206,19 +257,21 @@ var SITE={
   email:""
 };
 
-var STU=[], RES={}, PUB={}, notices=[], apps=[], attLog=[], msgs=[], donations=[];
+var STU=[], RES={}, PUB={}, notices=[], apps=[], attLog=[], msgs=[], donations=[], staffList=[];
 var teach=(function(){var a=[],i;for(i=1;i<=5;i++)a.push({g:"শিক্ষিকা",n:"",r:"পদবি যোগ হবে",s:""});for(i=1;i<=7;i++)a.push({g:"শিক্ষক",n:"",r:"পদবি যোগ হবে",s:""});return a})();
 
 function put(id,html){var s=document.createElement("section");s.className="page";s.id="p-"+id;s.innerHTML=html;$("#app").appendChild(s)}
 
 put("home",'<div style="margin:-32px -18px 28px"><div class="hero"><div class="wrap in"><img src="logo.png" alt="মাদ্রাসার লোগো"><div class="tx"><h1 id="heroTitle"></h1><p class="addr" id="heroAddr"></p><p id="heroDesc"></p><div class="btns"><a class="btn" href="#admission">অনলাইনে ভর্তি</a><a class="btn ghost" href="#results">ফলাফল দেখুন</a><a class="btn ghost" href="#donate">দান করুন</a></div></div></div></div></div>'+
-'<div class="grid" style="margin-bottom:28px"><div class="card"><div class="stat" id="stCls"></div><span id="stClsLbl"></span></div><div class="card"><div class="stat" id="stStu"></div><span id="stStuLbl"></span></div><div class="card"><div class="stat" id="stTeach"></div><span id="stTeachLbl"></span></div><div class="card"><div class="stat" id="stEst"></div><span id="stEstSub"></span></div></div>'+
+'<div class="grid" style="margin-bottom:28px"><div class="card hover"><div class="stat" id="stCls"></div><span id="stClsLbl"></span></div><div class="card hover"><div class="stat" id="stStu"></div><span id="stStuLbl"></span></div><div class="card hover"><div class="stat" id="stTeach"></div><span id="stTeachLbl"></span></div><div class="card hover"><div class="stat" id="stEst"></div><span id="stEstSub"></span></div></div>'+
 '<h2>সর্বশেষ নোটিশ</h2><div id="homeNotices"></div><p><a href="#notice">সব নোটিশ দেখুন</a></p>'+
-'<div class="card tint"><h3 id="directorTitleText"></h3><p id="directorMsgText" style="white-space:pre-line"></p></div>');
+'<div class="card tint hover"><h3 id="directorTitleText"></h3><p id="directorMsgText" style="white-space:pre-line"></p></div>');
 
-put("about",'<h2>মাদ্রাসা পরিচিতি</h2><div class="grid"><div class="card"><h3>ইতিহাস</h3><p id="abHist" style="white-space:pre-line"></p></div><div class="card"><h3>লক্ষ্য ও উদ্দেশ্য</h3><ul class="tick" id="abGoals"></ul></div><div class="card"><h3>আমাদের ব্যবস্থা</h3><ul class="tick" id="abFeat"></ul></div><div class="card"><h3>অনুমোদন</h3><p id="abAppr" style="white-space:pre-line"></p><h3 style="margin-top:14px">মুহতামিম (প্রতিষ্ঠাতা পরিচালক)</h3><p>মোবাইল: <b id="abPhone"></b></p></div></div>');
+put("about",'<h2>মাদ্রাসা পরিচিতি</h2><div class="grid"><div class="card hover"><h3>ইতিহাস</h3><p id="abHist" style="white-space:pre-line"></p></div><div class="card hover"><h3>লক্ষ্য ও উদ্দেশ্য</h3><ul class="tick" id="abGoals"></ul></div><div class="card hover"><h3>আমাদের ব্যবস্থা</h3><ul class="tick" id="abFeat"></ul></div><div class="card hover"><h3>অনুমোদন</h3><p id="abAppr" style="white-space:pre-line"></p><h3 style="margin-top:14px">মুহতামিম (প্রতিষ্ঠাতা পরিচালক)</h3><p>মোবাইল: <b id="abPhone"></b></p></div></div>');
 
-put("classes",'<h2>শিক্ষা বিভাগ</h2><div class="grid"><div class="card"><h3 id="clNuraniT"></h3><p id="clNurani" style="white-space:pre-line"></p><p class="small muted">সময়: <span id="clTime"></span></p></div><div class="card"><h3 id="clKitabT"></h3><p id="clKitab" style="white-space:pre-line"></p></div></div><h3 style="margin-top:26px">শ্রেণি/জামাত ও কিতাবসমূহ</h3><div class="card tbl"><table><thead><tr><th>শ্রেণি/জামাত</th><th>কিতাব ও বিষয়</th></tr></thead><tbody id="subjTbl"></tbody></table></div>');
+put("classes",'<h2>শিক্ষা বিভাগ</h2><div class="grid"><div class="card hover"><h3 id="clNuraniT"></h3><p id="clNurani" style="white-space:pre-line"></p><p class="small muted">সময়: <span id="clTime"></span></p></div><div class="card hover"><h3 id="clKitabT"></h3><p id="clKitab" style="white-space:pre-line"></p></div></div><h3 style="margin-top:26px">শ্রেণি/জামাত ও কিতাবসমূহ</h3><div class="card tbl"><table><thead><tr><th>শ্রেণি/জামাত</th><th>কিতাব ও বিষয়</th></tr></thead><tbody id="subjTbl"></tbody></table></div>');
+
+put("teachers",'<h2>শিক্ষক-শিক্ষিকা</h2><h3>শিক্ষকবৃন্দ</h3><div class="grid" id="tcM"></div><h3 style="margin-top:26px">শিক্ষিকাবৃন্দ</h3><div class="grid" id="tcF"></div>');
 
 put("admission",'<h2>অনলাইন ভর্তি ফরম</h2><p class="muted">মাদ্রাসা অনাবাসিক। অভিভাবক সব তথ্য দিয়ে আবেদন করুন। আবেদন নম্বর দিয়ে পরে অবস্থা দেখা যাবে।</p>'+
 '<form class="f card" id="admForm"><div><label for="a_name">ছাত্রীর নাম *</label><input id="a_name" required></div><div><label for="a_dob">জন্ম তারিখ *</label><input id="a_dob" type="date" required></div>'+
@@ -233,10 +286,8 @@ put("results",'<h2>পরীক্ষার ফলাফল</h2><p class="muted"
 
 put("notice",'<h2>নোটিশ বোর্ড</h2><div id="allNotices"></div>');
 
-put("teachers",'<h2>শিক্ষক-শিক্ষিকা</h2><h3>শিক্ষিকাবৃন্দ</h3><div class="grid" id="tcF"></div><h3 style="margin-top:26px">শিক্ষকবৃন্দ</h3><div class="grid" id="tcM"></div>');
-
-put("contact",'<h2>অভিভাবকের সঙ্গে যোগাযোগ</h2><div class="grid"><div><form class="f card" id="conForm" style="grid-template-columns:1fr"><div><label for="c_name">অভিভাবকের নাম *</label><input id="c_name" required></div><div><label for="c_stu">ছাত্রীর নাম ও শ্রেণি</label><input id="c_stu"></div><div><label for="c_phone">মোবাইল *</label><input id="c_phone" inputmode="numeric" required></div><div><label for="c_to">কার কাছে?</label><select id="c_to"></select></div><div><label for="c_msg">বার্তা *</label><textarea id="c_msg" required></textarea></div><button class="btn" type="submit" id="conBtn">বার্তা পাঠান</button></form><div id="conOut"></div></div>'+
-'<div class="card"><h3>সরাসরি যোগাযোগ</h3><p>মুহতামিম (প্রতিষ্ঠাতা পরিচালক):<br><b id="conPhone"></b></p><p>ঠিকানা: <span id="conAddr"></span></p><p class="small muted">ক্লাসের সময়: <span id="conTime"></span></p></div></div>');
+put("contact",'<h2>মাদ্রাসার সাথে যোগাযোগ</h2><div class="grid"><div><form class="f card" id="conForm" style="grid-template-columns:1fr"><div><label for="c_name">অভিভাবকের নাম *</label><input id="c_name" required></div><div><label for="c_stu">ছাত্রীর নাম ও শ্রেণি</label><input id="c_stu"></div><div><label for="c_phone">মোবাইল *</label><input id="c_phone" inputmode="numeric" required></div><div><label for="c_to">কার কাছে?</label><select id="c_to"></select></div><div><label for="c_msg">বার্তা *</label><textarea id="c_msg" required></textarea></div><button class="btn" type="submit" id="conBtn">বার্তা পাঠান</button></form><div id="conOut"></div></div>'+
+'<div class="card"><h3>সরাসরি যোগাযোগ</h3><p>মুহতামিম (প্রতিষ্ঠাতা পরিচালক):<br><b id="conPhone"></b></p><div class="btns" style="margin:10px 0 14px"><a class="btn sm" id="conCallBtn" href="tel:01747273835">কল করুন</a><a class="btn sm wa" id="conWaBtn" href="https://wa.me/8801747273835" target="_blank" rel="noopener">হোয়াটসঅ্যাপে মেসেজ দিন</a></div><p>ঠিকানা: <span id="conAddr"></span></p><p class="small muted">ক্লাসের সময়: <span id="conTime"></span></p></div></div>');
 
 put("donate",'<h2>দান ও সদকা</h2><p class="muted">আপনার দান মাদ্রাসার ছাত্রীদের শিক্ষা, ভবন ও এতিম ছাত্রীদের সহায়তায় ব্যবহৃত হবে। আল্লাহ কবুল করুন।</p>'+
 '<div class="grid"><div class="card"><h3>দানের খাত</h3><div class="chips" id="dFund"></div><h3 style="margin-top:18px">পরিমাণ (টাকা)</h3><div class="chips" id="dAmt"></div><div style="margin-top:12px"><label for="d_amt">অন্য পরিমাণ</label><input id="d_amt" inputmode="numeric" placeholder="যেমন: ১০০০"></div></div>'+
@@ -299,6 +350,11 @@ function applySiteSettings(){
   $("#conPhone").textContent=SITE.phone||"";
   $("#conAddr").textContent=SITE.address||"";
   $("#conTime").textContent=SITE.classTime||"";
+  var tUrl=telUrl(SITE.phone);
+  if($("#conCallBtn")){if(tUrl){$("#conCallBtn").href=tUrl;$("#conCallBtn").hidden=false}else{$("#conCallBtn").hidden=true}}
+  var wUrl=waUrl(SITE.whatsapp||SITE.phone,"আসসালামু আলাইকুম, মাদ্রাসার বিষয়ে কিছু জানতে চাচ্ছি।");
+  if($("#conWaBtn")){if(wUrl){$("#conWaBtn").href=wUrl;$("#conWaBtn").hidden=false}else{$("#conWaBtn").hidden=true}}
+
   var recList=splitCsv(SITE.contactRecipients);
   if(!recList.length) recList=["অফিস"];
   $("#c_to").innerHTML=recList.map(function(x){return "<option>"+esc(x)+"</option>"}).join("");
@@ -324,9 +380,8 @@ function applySiteSettings(){
   if(exList.length) EXAMS=exList;
   $("#r_exam").innerHTML=EXAMS.map(function(x){return "<option>"+esc(x)+"</option>"}).join("");
 
-  var wa=en(SITE.whatsapp||"01747273835").replace(/\D/g,"");
-  if(wa.charAt(0)==="0") wa="88"+wa;
-  $("#ctaWa").href="https://wa.me/"+wa;
+  var fWa=waUrl(SITE.whatsapp||"01747273835");
+  $("#ctaWa").href=fWa||"https://wa.me/8801747273835";
   if(SITE.fbUrl){$("#ctaFb").href=SITE.fbUrl;$("#ctaFb").hidden=false}else{$("#ctaFb").hidden=true}
   if(SITE.email){$("#ctaEmail").href="mailto:"+SITE.email;$("#ctaEmail").hidden=false}else{$("#ctaEmail").hidden=true}
 }
@@ -339,8 +394,8 @@ function renderNotices(){
 }
 function tcCard(t){var n=t.n||"নাম যোগ হবে";return '<div class="card tc"><div class="av">'+esc(t.n?t.n.charAt(0):"•")+'</div><div><b'+(t.n?"":' class="muted"')+'>'+esc(n)+'</b><span class="small muted">'+esc(t.r)+(t.s?" · "+esc(t.s):"")+'</span></div></div>'}
 function renderTeachers(){
-  $("#tcF").innerHTML=teach.filter(function(t){return t.g==="শিক্ষিকা"}).map(tcCard).join("")||'<div class="card muted">কোনো শিক্ষিকার তথ্য নেই।</div>';
   $("#tcM").innerHTML=teach.filter(function(t){return t.g==="শিক্ষক"}).map(tcCard).join("")||'<div class="card muted">কোনো শিক্ষকের তথ্য নেই।</div>';
+  $("#tcF").innerHTML=teach.filter(function(t){return t.g==="শিক্ষিকা"}).map(tcCard).join("")||'<div class="card muted">কোনো শিক্ষিকার তথ্য নেই।</div>';
   var st=$("#stTeach");if(st)st.textContent=SITE.teacherCountText?SITE.teacherCountText:(bn(teach.length)+" জন");
 }
 function renderSubj(){
@@ -470,7 +525,7 @@ $("#donForm").addEventListener("submit",function(e){e.preventDefault();
   }).finally(function(){btn.disabled=false;btn.textContent="তথ্য জমা দিন"});
 });
 
-var tab="att";
+var tab="att", loginMode="admin";
 
 function loadAdminFirebaseData(){
   return Promise.all([
@@ -516,18 +571,58 @@ function loadAdminFirebaseData(){
     }),
     db.collection("notices").orderBy("createdAt","desc").limit(30).get().then(function(snap){
       notices=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x});
-    })
+    }),
+    db.collection("attendance_staff").orderBy("createdAt","desc").get().then(function(snap){
+      staffList=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x});
+    }).catch(function(){staffList=[]})
   ]).then(function(){
     applySiteSettings();refreshClasses();renderTeachers();renderNotices();
+  });
+}
+
+function loadTeacherFirebaseData(){
+  return Promise.all([
+    db.collection("settings").doc("curriculum").get().then(function(doc){
+      if(doc.exists && doc.data()){
+        var d=doc.data();
+        if(Array.isArray(d.classes)) CLASSES=d.classes;
+        if(d.subjects) SUBJ=d.subjects;
+        CLASSES.forEach(function(c){if(!SUBJ[c])SUBJ[c]=[]});
+      }
+    }),
+    db.collection("students").get().then(function(snap){
+      STU=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x});
+    }),
+    db.collection("attendance").orderBy("createdAt","desc").limit(30).get().then(function(snap){
+      attLog=snap.docs.map(function(d){return d.data()});
+    })
+  ]).then(function(){
+    refreshClasses();
   });
 }
 
 function renderAdminShell(){
   var host=$("#adminHost");
   if(!currentUser){
-    host.innerHTML='<div class="card" style="max-width:440px"><h3>এডমিন লগইন</h3><p class="small muted">পরিচালনা প্যানেলে প্রবেশ করতে মাদ্রাসার অনুমোদিত ইমেইল ও পাসওয়ার্ড দিন।</p>'+
-    '<form id="loginForm" style="display:grid;gap:12px"><div><label for="l_em">ইমেইল *</label><input id="l_em" type="email" required autocomplete="username"></div><div><label for="l_pw">পাসওয়ার্ড *</label><input id="l_pw" type="password" required autocomplete="current-password"></div><button class="btn" type="submit" id="l_btn">লগইন করুন</button></form><div id="loginMsg"></div></div>';
+    host.innerHTML='<div class="card" style="max-width:460px">'+(authDeniedMsg?'<div class="msg err" style="margin-top:0;margin-bottom:14px">'+esc(authDeniedMsg)+'</div>':'')+
+    '<div class="seg" id="lSeg" style="margin-bottom:16px"><button type="button" class="'+(loginMode==="admin"?"on":"")+'" data-m="admin">প্রধান এডমিন লগইন</button><button type="button" class="'+(loginMode==="code"?"on":"")+'" data-m="code">শিক্ষক হাজিরা কোড</button></div>'+
+    '<div id="lAdminBox"'+(loginMode==="admin"?"":" hidden")+'><p class="small muted">সম্পূর্ণ ওয়েবসাইট পরিচালনার জন্য প্রধান এডমিনের ইমেইল ও পাসওয়ার্ড দিন।</p>'+
+    '<form id="loginForm" style="display:grid;gap:12px"><div><label for="l_em">ইমেইল *</label><input id="l_em" type="email" required autocomplete="username"></div><div><label for="l_pw">পাসওয়ার্ড *</label><input id="l_pw" type="password" required autocomplete="current-password"></div><button class="btn" type="submit" id="l_btn">লগইন করুন</button></form></div>'+
+    '<div id="lCodeBox"'+(loginMode==="code"?"":" hidden")+'><p class="small muted">অ্যাডমিন প্যানেল থেকে পাওয়া গোপন হাজিরা কোডটি লিখে প্রবেশ করুন। একবার প্রবেশ করলে ফোনে লগইন সেভ থাকবে।</p>'+
+    '<form id="codeLoginForm" style="display:grid;gap:12px"><div><label for="l_code">হাজিরা কোড *</label><input id="l_code" required placeholder="যেমন: JM-7K4P92" style="text-transform:uppercase;letter-spacing:1px"></div><button class="btn" type="submit" id="lc_btn">কোড দিয়ে প্রবেশ করুন</button></form></div>'+
+    '<div id="loginMsg"></div></div>';
+
+    $("#lSeg").addEventListener("click",function(e){
+      var b=e.target.closest("button[data-m]");if(!b)return;
+      loginMode=b.dataset.m;
+      $$("#lSeg button").forEach(function(x){x.classList.toggle("on",x===b)});
+      $("#lAdminBox").hidden=loginMode!=="admin";
+      $("#lCodeBox").hidden=loginMode!=="code";
+      $("#loginMsg").innerHTML="";
+    });
+
     $("#loginForm").addEventListener("submit",function(e){e.preventDefault();
+      authDeniedMsg="";
       var btn=$("#l_btn");btn.disabled=true;btn.textContent="যাচাই হচ্ছে...";
       auth.signInWithEmailAndPassword($("#l_em").value.trim(),$("#l_pw").value).then(function(){
         $("#loginMsg").innerHTML="";
@@ -535,13 +630,31 @@ function renderAdminShell(){
         $("#loginMsg").innerHTML='<div class="msg err">ইমেইল বা পাসওয়ার্ড সঠিক নয়। ('+esc(err.code||err.message)+')</div>';
       }).finally(function(){if($("#l_btn")){$("#l_btn").disabled=false;$("#l_btn").textContent="লগইন করুন"}});
     });
+
+    $("#codeLoginForm").addEventListener("submit",function(e){e.preventDefault();
+      authDeniedMsg="";
+      var cred=codeToAuth($("#l_code").value);
+      if(cred.clean.length<6){$("#loginMsg").innerHTML='<div class="msg err">সঠিক হাজিরা কোড লিখুন।</div>';return}
+      var btn=$("#lc_btn");btn.disabled=true;btn.textContent="প্রবেশ হচ্ছে...";
+      auth.signInWithEmailAndPassword(cred.email,cred.pass).then(function(){
+        $("#loginMsg").innerHTML="";
+      }).catch(function(){
+        $("#loginMsg").innerHTML='<div class="msg err">কোডটি সঠিক নয় অথবা বন্ধ করা হয়েছে।</div>';
+      }).finally(function(){if($("#lc_btn")){$("#lc_btn").disabled=false;$("#lc_btn").textContent="কোড দিয়ে প্রবেশ করুন"}});
+    });
     return;
   }
 
-  host.innerHTML='<div class="admin-bar"><div class="small muted">লগইন করা আছে: <b>'+esc(currentUser.email)+'</b></div><button class="btn line" type="button" id="logoutBtn" style="padding:6px 14px">লগআউট</button></div>'+
-  '<div class="tabs" id="aTabs"><button class="chip'+(tab==="att"?" on":"")+'" data-t="att">হাজিরা</button><button class="chip'+(tab==="cl"?" on":"")+'" data-t="cl">শ্রেণি ও কিতাব</button><button class="chip'+(tab==="st"?" on":"")+'" data-t="st">ছাত্রী</button><button class="chip'+(tab==="rs"?" on":"")+'" data-t="rs">ফলাফল এন্ট্রি</button><button class="chip'+(tab==="nt"?" on":"")+'" data-t="nt">নোটিশ</button><button class="chip'+(tab==="tc"?" on":"")+'" data-t="tc">শিক্ষক-শিক্ষিকা</button><button class="chip'+(tab==="ap"?" on":"")+'" data-t="ap">ভর্তি আবেদন</button><button class="chip'+(tab==="ms"?" on":"")+'" data-t="ms">বার্তা</button><button class="chip'+(tab==="dn"?" on":"")+'" data-t="dn">দান তথ্য</button><button class="chip'+(tab==="stng"?" on":"")+'" data-t="stng">সেটিংস</button></div><div id="aBody"></div>';
+  if(userRole==="teacher"){
+    if(tab!=="att" && tab!=="st") tab="att";
+    host.innerHTML='<div class="admin-bar"><div class="small muted">স্বাগতম, <b>'+esc((staffProfile&&staffProfile.name)||"শিক্ষক")+'</b> <span class="tag">হাজিরা ও ছাত্রী প্যানেল</span></div><button class="btn line sm" type="button" id="logoutBtn">লগআউট</button></div>'+
+    '<div class="tabs" id="aTabs"><button class="chip'+(tab==="att"?" on":"")+'" data-t="att">হাজিরা</button><button class="chip'+(tab==="st"?" on":"")+'" data-t="st">ছাত্রী তালিকা (যোগ/বাদ)</button></div><div id="aBody"></div>';
+  }else{
+    host.innerHTML='<div class="admin-bar"><div class="small muted">প্রধান এডমিন: <b>'+esc(currentUser.email)+'</b></div><button class="btn line sm" type="button" id="logoutBtn">লগআউট</button></div>'+
+    '<div class="tabs" id="aTabs"><button class="chip'+(tab==="att"?" on":"")+'" data-t="att">হাজিরা</button><button class="chip'+(tab==="st"?" on":"")+'" data-t="st">ছাত্রী</button><button class="chip'+(tab==="ac"?" on":"")+'" data-t="ac">হাজিরা কোড</button><button class="chip'+(tab==="cl"?" on":"")+'" data-t="cl">শ্রেণি ও কিতাব</button><button class="chip'+(tab==="rs"?" on":"")+'" data-t="rs">ফলাফল এন্ট্রি</button><button class="chip'+(tab==="nt"?" on":"")+'" data-t="nt">নোটিশ</button><button class="chip'+(tab==="tc"?" on":"")+'" data-t="tc">শিক্ষক-শিক্ষিকা</button><button class="chip'+(tab==="ap"?" on":"")+'" data-t="ap">ভর্তি আবেদন</button><button class="chip'+(tab==="ms"?" on":"")+'" data-t="ms">বার্তা</button><button class="chip'+(tab==="dn"?" on":"")+'" data-t="dn">দান তথ্য</button><button class="chip'+(tab==="stng"?" on":"")+'" data-t="stng">সেটিংস</button></div><div id="aBody"></div>';
+  }
 
-  $("#logoutBtn").addEventListener("click",function(){auth.signOut()});
+  $("#logoutBtn").addEventListener("click",function(){authDeniedMsg="";auth.signOut()});
   $("#aTabs").addEventListener("click",function(e){
     var c=e.target.closest(".chip");if(!c)return;
     tab=c.dataset.t;$$(".chip",this).forEach(function(x){x.classList.toggle("on",x===c)});
@@ -550,33 +663,147 @@ function renderAdminShell(){
   adminView();
 }
 
+function absentMsgHtml(list,cls,dateStr){
+  if(!list.length) return "<br>আজ সবাই উপস্থিত।";
+  return '<div style="margin-top:8px"><b>অনুপস্থিত ('+bn(list.length)+' জন):</b></div><div style="margin-top:6px">'+list.map(function(x){
+    var msg="আসসালামু আলাইকুম, "+SITE.siteName+" থেকে জানানো যাচ্ছে যে, আজ ("+dateStr+") আপনার কন্যা "+x.name+" (শ্রেণি: "+cls+", রোল: "+bn(x.roll)+") মাদ্রাসায় অনুপস্থিত রয়েছে।";
+    var wLink=waUrl(x.wa||x.phone,msg), cLink=telUrl(x.phone||x.wa);
+    return '<div class="abs-row"><span><b>'+esc(x.name)+'</b> (রোল: '+bn(x.roll)+')'+(x.wa||x.phone?'<br><span class="small muted">মোবাইল: '+esc(bn(x.phone||"—"))+(x.wa?' · হোয়াটসঅ্যাপ: '+esc(bn(x.wa)):'')+'</span>':'')+'</span>'+
+    '<span class="btns">'+(wLink?'<a class="btn sm wa" href="'+wLink+'" target="_blank" rel="noopener">হোয়াটসঅ্যাপে জানান</a>':'')+(cLink?'<a class="btn sm line" href="'+cLink+'">কল করুন</a>':'')+'</span></div>';
+  }).join("")+'</div>';
+}
+
 function adminView(){
   var b=$("#aBody");if(!b)return;
 
   if(tab==="att"){
-    b.innerHTML='<div class="card"><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end"><div><label for="h_cls">শ্রেণি</label><select id="h_cls">'+opts+'</select></div><div><label>আজ</label><b>'+today()+'</b></div></div><div class="tbl" style="margin-top:12px"><table><thead><tr><th>রোল</th><th>নাম</th><th>উপস্থিতি</th></tr></thead><tbody id="hRows"></tbody></table></div><div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="hSave" type="button">হাজিরা সংরক্ষণ</button><button class="btn line" id="hAll" type="button">সবাইকে উপস্থিত ধরুন</button></div><div id="hOut"></div></div><h3 style="margin-top:22px">সংরক্ষিত হাজিরা</h3><div class="card tbl"><table><thead><tr><th>তারিখ</th><th>শ্রেণি</th><th class="n">উপস্থিত</th><th class="n">অনুপস্থিত</th></tr></thead><tbody id="hLog"></tbody></table></div>';
+    b.innerHTML='<div class="card"><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end"><div><label for="h_cls">শ্রেণি</label><select id="h_cls">'+opts+'</select></div><div><label>আজ</label><b>'+today()+'</b></div><div style="margin-left:auto"><button class="btn line sm" type="button" id="hGoSt">ছাত্রী সম্পাদনা / বাদ দিন</button></div></div>'+
+    '<details style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:10px 14px"><summary style="cursor:pointer;font-weight:600;color:var(--green)">+ এই শ্রেণিতে দ্রুত নতুন ছাত্রী যোগ করুন (প্রয়োজনে)</summary>'+
+    '<form class="f" id="hqForm" style="margin-top:10px"><div><label for="hq_n">ছাত্রীর নাম *</label><input id="hq_n" required></div><div><label for="hq_r">রোল *</label><input id="hq_r" inputmode="numeric" required></div><div><label for="hq_p">অভিভাবকের মোবাইল</label><input id="hq_p" inputmode="numeric" placeholder="০১৭XXXXXXXX"></div><div><label for="hq_w">হোয়াটসঅ্যাপ (যদি আলাদা হয়)</label><input id="hq_w" inputmode="numeric" placeholder="ঐচ্ছিক"></div><div class="full"><button class="btn sm" type="submit" id="hq_btn">তালিকায় যোগ করুন</button></div></form><div id="hqMsg"></div></details>'+
+    '<div class="tbl" style="margin-top:12px"><table><thead><tr><th>রোল</th><th>নাম</th><th>মোবাইল / হোয়াটসঅ্যাপ</th><th>উপস্থিতি</th></tr></thead><tbody id="hRows"></tbody></table></div><div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="hSave" type="button">হাজিরা সংরক্ষণ</button><button class="btn line" id="hAll" type="button">সবাইকে উপস্থিত ধরুন</button></div><div id="hOut"></div></div>'+
+    '<h3 style="margin-top:22px">সংরক্ষিত হাজিরা</h3><div class="card tbl"><table><thead><tr><th>তারিখ</th><th>শ্রেণি</th><th class="n">উপস্থিত</th><th class="n">অনুপস্থিত</th><th>হাজিরা নিয়েছেন</th><th>অনুপস্থিত তালিকা</th></tr></thead><tbody id="hLog"></tbody></table></div>';
+
     var cur=[];
     function rows(){var c=$("#h_cls").value;cur=STU.filter(function(s){return s.cls===c}).sort(function(a,b){return a.roll-b.roll}).map(function(s){return{s:s,p:true}});
-      $("#hRows").innerHTML=cur.length?cur.map(function(x,i){return "<tr><td>"+bn(x.s.roll)+"</td><td>"+esc(x.s.name)+'</td><td><span class="seg" data-i="'+i+'"><button class="on" data-v="1" type="button">উপস্থিত</button><button data-v="0" type="button">অনুপস্থিত</button></span></td></tr>'}).join(""):'<tr><td colspan="3" class="muted">এই শ্রেণিতে কোনো ছাত্রী নেই। আগে "ছাত্রী" ট্যাবে যোগ করুন।</td></tr>'}
-    function log(){$("#hLog").innerHTML=attLog.length?attLog.map(function(l){return "<tr><td>"+esc(l.d)+"</td><td>"+esc(l.c)+'</td><td class="n">'+bn(l.p)+'</td><td class="n">'+bn(l.a)+"</td></tr>"}).join(""):'<tr><td colspan="4" class="muted">এখনো কোনো হাজিরা সংরক্ষিত হয়নি।</td></tr>'}
-    $("#h_cls").addEventListener("change",rows);rows();log();
+      $("#hRows").innerHTML=cur.length?cur.map(function(x,i){
+        var numTxt=(x.s.guardian?bn(x.s.guardian):"—")+(x.s.whatsapp?'<br><span class="small muted">WA: '+esc(bn(x.s.whatsapp))+'</span>':'');
+        return "<tr><td>"+bn(x.s.roll)+"</td><td>"+esc(x.s.name)+'</td><td class="small">'+numTxt+'</td><td><span class="seg" data-i="'+i+'"><button class="on" data-v="1" type="button">উপস্থিত</button><button data-v="0" type="button">অনুপস্থিত</button></span></td></tr>';
+      }).join(""):'<tr><td colspan="4" class="muted">এই শ্রেণিতে কোনো ছাত্রী নেই। উপরে "+ দ্রুত নতুন ছাত্রী যোগ করুন" থেকে যোগ করুন।</td></tr>';
+    }
+    function log(){$("#hLog").innerHTML=attLog.length?attLog.map(function(l,idx){
+      var absTxt=(l.absentDetails&&l.absentDetails.length)?'<button class="btn line sm" type="button" data-abslog="'+idx+'">দেখুন ও জানান ('+bn(l.absentDetails.length)+')</button>':(l.absent&&l.absent.length?esc(l.absent.join("، ")):"সবাই উপস্থিত");
+      return "<tr><td>"+esc(l.d)+"</td><td>"+esc(l.c)+'</td><td class="n">'+bn(l.p)+'</td><td class="n">'+bn(l.a)+'</td><td class="small">'+esc(l.takenBy||"প্রধান এডমিন")+'</td><td>'+absTxt+"</td></tr>";
+    }).join(""):'<tr><td colspan="6" class="muted">এখনো কোনো হাজিরা সংরক্ষিত হয়নি।</td></tr>'}
+
+    $("#h_cls").addEventListener("change",function(){$("#hOut").innerHTML="";rows()});
+    rows();log();
+
+    $("#hGoSt").addEventListener("click",function(){
+      tab="st";
+      $$("#aTabs .chip").forEach(function(x){x.classList.toggle("on",x.dataset.t==="st")});
+      adminView();
+    });
+
+    $("#hqForm").addEventListener("submit",function(e){e.preventDefault();
+      var c=$("#h_cls").value,r=parseInt(en($("#hq_r").value),10),nm=$("#hq_n").value.trim();
+      if(!(r>0)){$("#hqMsg").innerHTML='<div class="msg err">রোল নম্বর সংখ্যায় লিখুন।</div>';return}
+      if(STU.some(function(x){return x.cls===c&&x.roll===r})){$("#hqMsg").innerHTML='<div class="msg err">এই শ্রেণিতে রোল '+bn(r)+' আগে থেকেই আছে।</div>';return}
+      var o={id:"s"+Date.now(),cls:c,roll:r,name:nm,guardian:en($("#hq_p").value).trim(),whatsapp:en($("#hq_w").value).trim()};
+      var btn=$("#hq_btn");btn.disabled=true;
+      db.collection("students").doc(o.id).set(o).then(function(){
+        STU.push(o);$("#hqForm").reset();rows();
+        $("#hqMsg").innerHTML='<div class="msg">'+esc(o.name)+' তালিকায় যোগ হয়েছে।</div>';
+      }).catch(function(err){$("#hqMsg").innerHTML='<div class="msg err">'+esc(err.message)+'</div>'}).finally(function(){btn.disabled=false});
+    });
+
     $("#hRows").addEventListener("click",function(e){var bt=e.target.closest("button");if(!bt)return;var sg=bt.parentNode;cur[+sg.dataset.i].p=bt.dataset.v==="1";$$("button",sg).forEach(function(x){x.classList.toggle("on",x===bt)})});
     $("#hAll").addEventListener("click",rows);
+    $("#hLog").addEventListener("click",function(e){
+      var bt=e.target.closest("button[data-abslog]");if(!bt)return;
+      var l=attLog[+bt.dataset.abslog];if(!l||!l.absentDetails)return;
+      $("#hOut").innerHTML='<div class="msg"><b>'+esc(l.d)+' · '+esc(l.c)+'</b>'+absentMsgHtml(l.absentDetails,l.c,l.d)+'</div>';
+      $("#hOut").scrollIntoView({behavior:"smooth",block:"nearest"});
+    });
+
     $("#hSave").addEventListener("click",function(){
       if(!cur.length)return;
-      var a=cur.filter(function(x){return!x.p});
-      var entry={d:today(),c:$("#h_cls").value,p:cur.length-a.length,a:a.length,absent:a.map(function(x){return x.s.name+" ("+x.s.roll+")"}),createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+      var a=cur.filter(function(x){return!x.p}),cls=$("#h_cls").value,dStr=today();
+      var absDet=a.map(function(x){return{name:x.s.name,roll:x.s.roll,phone:x.s.guardian||"",wa:x.s.whatsapp||""}});
+      var taker=(userRole==="teacher"&&staffProfile&&staffProfile.name)?staffProfile.name:"প্রধান এডমিন";
+      var entry={d:dStr,c:cls,p:cur.length-a.length,a:a.length,takenBy:taker,absent:a.map(function(x){return x.s.name+" ("+x.s.roll+")"}),absentDetails:absDet,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
       var btn=$("#hSave");btn.disabled=true;
       db.collection("attendance").add(entry).then(function(){
         attLog.unshift(entry);log();
-        $("#hOut").innerHTML='<div class="msg">হাজিরা সংরক্ষিত হয়েছে।'+(a.length?'<br><b>অনুপস্থিত ('+bn(a.length)+' জন):</b> '+a.map(function(x){return esc(x.s.name)+(x.s.guardian?" ("+esc(x.s.guardian)+")":"")}).join("، "):"<br>আজ সবাই উপস্থিত।")+"</div>";
+        $("#hOut").innerHTML='<div class="msg"><b>হাজিরা সংরক্ষিত হয়েছে।</b>'+absentMsgHtml(absDet,cls,dStr)+'</div>';
       }).catch(function(err){
         $("#hOut").innerHTML='<div class="msg err">'+esc(err.message)+'</div>';
       }).finally(function(){btn.disabled=false});
     });
   }
 
-  if(tab==="cl"){
+  if(tab==="ac" && userRole==="admin"){
+    var tNames=teach.map(function(t){return t.n}).filter(Boolean);
+    b.innerHTML='<div class="card"><h3>শিক্ষকদের জন্য হাজিরা কোড তৈরি করুন</h3><p class="small muted">তালিকা থেকে শিক্ষকের নাম বেছে নিয়ে কোড তৈরি করুন। এই কোড দিয়ে শিক্ষক আপনার ওয়েবসাইটের "#admin" (পরিচালনা) পেজে ঢুকে <b>শুধুমাত্র হাজিরা ও ছাত্রী তালিকা (যোগ/বাদ)</b> পরিচালনা করতে পারবেন। অন্য কোনো কিছুই তারা দেখতে পাবেন না।</p>'+
+    '<form class="f" id="acForm" style="margin-top:12px"><div><label for="ac_sel">শিক্ষক/শিক্ষিকার নাম *</label><select id="ac_sel">'+tNames.map(function(n){return "<option>"+esc(n)+"</option>"}).join("")+'<option value="__custom__">অন্য নাম লিখুন...</option></select></div><div id="ac_cwrap"'+(tNames.length?' hidden':'')+'><label for="ac_custom">নাম লিখুন *</label><input id="ac_custom" placeholder="শিক্ষকের নাম"></div><div style="align-self:end"><button class="btn" type="submit" id="ac_btn">গোপন কোড তৈরি করুন</button></div></form><div id="acMsg"></div></div>'+
+    '<div class="card tbl" style="margin-top:16px"><h3>অ্যাক্সেস পাওয়া শিক্ষক তালিকা</h3><table><thead><tr><th>নাম</th><th>গোপন কোড</th><th>অবস্থা</th><th>কার্যক্রম</th></tr></thead><tbody id="acRows"></tbody></table></div>';
+
+    if(!tNames.length){$("#ac_sel").value="__custom__";$("#ac_cwrap").hidden=false}
+    $("#ac_sel").addEventListener("change",function(){$("#ac_cwrap").hidden=this.value!=="__custom__"});
+
+    function drawStaff(){
+      $("#acRows").innerHTML=staffList.length?staffList.map(function(s,i){
+        return "<tr><td><b>"+esc(s.name)+'</b></td><td><span class="code-badge">'+esc(s.code)+'</span> <button class="btn line sm" type="button" data-a="cp" data-i="'+i+'">কপি</button></td><td>'+(s.active?'<span class="pill ok">সক্রিয়</span>':'<span class="pill no">বন্ধ</span>')+'</td><td class="btns"><button class="btn line sm" type="button" data-a="tg" data-i="'+i+'">'+(s.active?"বন্ধ করুন":"চালু করুন")+'</button><button class="btn line sm" type="button" data-a="dl" data-i="'+i+'">মুছুন</button></td></tr>';
+      }).join(""):'<tr><td colspan="4" class="muted">এখনো কোনো শিক্ষকের জন্য হাজিরা কোড তৈরি করা হয়নি।</td></tr>';
+    }
+    drawStaff();
+
+    $("#acForm").addEventListener("submit",function(e){e.preventDefault();
+      var nm=$("#ac_sel").value==="__custom__"?$("#ac_custom").value.trim():$("#ac_sel").value.trim();
+      if(!nm){$("#acMsg").innerHTML='<div class="msg err">শিক্ষকের নাম লিখুন।</div>';return}
+      var code=genTeacherCode();
+      while(staffList.some(function(s){return s.code===code})) code=genTeacherCode();
+      var cred=codeToAuth(code);
+      var btn=$("#ac_btn");btn.disabled=true;btn.textContent="তৈরি হচ্ছে...";
+      var sAuth=getSecAuth();
+      sAuth.createUserWithEmailAndPassword(cred.email,cred.pass).then(function(res){
+        var uid=res.user.uid;
+        var docObj={uid:uid,name:nm,code:code,active:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+        return db.collection("attendance_staff").doc(uid).set(docObj).then(function(){
+          staffList.unshift({id:uid,uid:uid,name:nm,code:code,active:true});
+          drawStaff();
+          $("#ac_custom").value="";
+          $("#acMsg").innerHTML='<div class="msg"><b>কোড তৈরি হয়েছে!</b><br>শিক্ষক: <b>'+esc(nm)+'</b> · গোপন কোড: <span class="code-badge">'+esc(code)+'</span><br><span class="small muted">শিক্ষকের ফোনে ওয়েবসাইটের "পরিচালনা" (#admin) পেজে গিয়ে "শিক্ষক হাজিরা কোড" অপশনে এই কোডটি বসিয়ে দিন।</span></div>';
+        });
+      }).catch(function(err){
+        $("#acMsg").innerHTML='<div class="msg err">কোড তৈরি করতে সমস্যা হয়েছে: '+esc(err.message)+'</div>';
+      }).finally(function(){
+        try{sAuth.signOut()}catch(x){}
+        btn.disabled=false;btn.textContent="গোপন কোড তৈরি করুন";
+      });
+    });
+
+    $("#acRows").addEventListener("click",function(e){
+      var bt=e.target.closest("button[data-a]");if(!bt)return;
+      var i=+bt.dataset.i,s=staffList[i],a=bt.dataset.a;
+      if(a==="cp"){
+        try{navigator.clipboard.writeText(s.code).then(function(){$("#acMsg").innerHTML='<div class="msg">কোড কপি হয়েছে: <b>'+esc(s.code)+'</b></div>'})}catch(x){}
+      }else if(a==="tg"){
+        var nv=!s.active;
+        db.collection("attendance_staff").doc(s.id).update({active:nv}).then(function(){
+          s.active=nv;drawStaff();
+          $("#acMsg").innerHTML='<div class="msg">'+esc(s.name)+'-এর অ্যাক্সেস '+(nv?"চালু":"বন্ধ")+' করা হয়েছে।</div>';
+        }).catch(function(err){$("#acMsg").innerHTML='<div class="msg err">'+esc(err.message)+'</div>'});
+      }else if(a==="dl"){
+        if(!bt.dataset.sure){bt.dataset.sure="1";bt.textContent="নিশ্চিত মুছুন";return}
+        db.collection("attendance_staff").doc(s.id).delete().then(function(){
+          staffList.splice(i,1);drawStaff();
+          $("#acMsg").innerHTML='<div class="msg">কোডটি স্থায়ীভাবে মুছে ফেলা হয়েছে।</div>';
+        }).catch(function(err){$("#acMsg").innerHTML='<div class="msg err">'+esc(err.message)+'</div>'});
+      }
+    });
+  }
+
+  if(tab==="cl" && userRole==="admin"){
     b.innerHTML='<form class="f card" id="cForm"><div class="full"><label for="c_n">নতুন শ্রেণি/জামাতের নাম *</label><input id="c_n" required placeholder="যেমন: জামাতে ছালেছা (তৃতীয় বর্ষ)"></div><div class="full"><button class="btn" type="submit">শ্রেণি যোগ করুন</button></div></form><div id="cMsg" aria-live="polite"></div><div id="cList" style="display:grid;gap:12px;margin-top:14px"></div>';
     function cMsg(m,err){$("#cMsg").innerHTML=m?'<div class="msg'+(err?" err":"")+'">'+m+"</div>":""}
     function cDraw(){$("#cList").innerHTML=CLASSES.map(function(c,i){var n=STU.filter(function(x){return x.cls===c}).length;
@@ -616,17 +843,18 @@ function adminView(){
   }
 
   if(tab==="st"){
-    b.innerHTML='<form class="f card" id="sForm"><div><label for="s_n">ছাত্রীর নাম *</label><input id="s_n" required></div><div><label for="s_c">শ্রেণি *</label><select id="s_c">'+opts+'</select></div><div><label for="s_r">রোল *</label><input id="s_r" inputmode="numeric" required></div><div><label for="s_p">অভিভাবকের মোবাইল</label><input id="s_p" inputmode="numeric" placeholder="০১৭XXXXXXXX"></div><div class="full"><button class="btn" type="submit" id="s_btn">যোগ করুন</button> <button class="btn line" type="button" id="s_x" hidden>বাতিল</button></div></form><div id="sMsg" aria-live="polite"></div>'+
-    '<details class="card" style="margin-top:14px"><summary><b>একসাথে অনেক ছাত্রী যোগ করুন (Excel থেকে কপি করে)</b></summary><p class="small muted">উপরের "শ্রেণি" ঘর থেকে শ্রেণি বেছে নিন। প্রতি লাইনে লিখুন: রোল, নাম, মোবাইল। Excel থেকে তিনটি কলাম কপি করে সরাসরি বসাতে পারেন।</p><textarea id="s_bulk" placeholder="১০১, ফাতেমা খাতুন, ০১৭XXXXXXXX"></textarea><button class="btn line" type="button" id="s_bb">সব যোগ করুন</button></details>'+
-    '<div class="card" style="margin-top:14px"><div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap"><div><label for="s_f">দেখুন</label><select id="s_f"><option value="">সব শ্রেণি</option>'+opts+'</select></div><div class="muted" id="s_cnt"></div></div><div class="tbl" style="margin-top:10px"><table><thead><tr><th>রোল</th><th>নাম</th><th>শ্রেণি</th><th>মোবাইল</th><th></th></tr></thead><tbody id="sRows"></tbody></table></div></div>';
+    b.innerHTML='<form class="f card" id="sForm"><div><label for="s_n">ছাত্রীর নাম *</label><input id="s_n" required></div><div><label for="s_c">শ্রেণি *</label><select id="s_c">'+opts+'</select></div><div><label for="s_r">রোল *</label><input id="s_r" inputmode="numeric" required></div><div><label for="s_p">অভিভাবকের মোবাইল</label><input id="s_p" inputmode="numeric" placeholder="০১৭XXXXXXXX"></div><div><label for="s_w">হোয়াটসঅ্যাপ নম্বর (যদি আলাদা হয়)</label><input id="s_w" inputmode="numeric" placeholder="খালি রাখলে মোবাইল নম্বরই ব্যবহার হবে"></div><div class="full"><button class="btn" type="submit" id="s_btn">যোগ করুন</button> <button class="btn line" type="button" id="s_x" hidden>বাতিল</button></div></form><div id="sMsg" aria-live="polite"></div>'+
+    '<details class="card" style="margin-top:14px"><summary><b>একসাথে অনেক ছাত্রী যোগ করুন (Excel থেকে কপি করে)</b></summary><p class="small muted">উপরের "শ্রেণি" ঘর থেকে শ্রেণি বেছে নিন। প্রতি লাইনে লিখুন: রোল, নাম, মোবাইল, হোয়াটসঅ্যাপ (হোয়াটসঅ্যাপ ঐচ্ছিক)। Excel থেকে কপি করে সরাসরি বসাতে পারেন।</p><textarea id="s_bulk" placeholder="১০১, ফাতেমা খাতুন, ০১৭XXXXXXXX, ০১৮XXXXXXXX"></textarea><button class="btn line" type="button" id="s_bb">সব যোগ করুন</button></details>'+
+    '<div class="card" style="margin-top:14px"><div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap"><div><label for="s_f">দেখুন</label><select id="s_f"><option value="">সব শ্রেণি</option>'+opts+'</select></div><div class="muted" id="s_cnt"></div></div><div class="tbl" style="margin-top:10px"><table><thead><tr><th>রোল</th><th>নাম</th><th>শ্রেণি</th><th>মোবাইল</th><th>হোয়াটসঅ্যাপ</th><th></th></tr></thead><tbody id="sRows"></tbody></table></div></div>';
     var ed=-1;
     function sList(){var f=$("#s_f").value;var l=STU.map(function(x,i){return{x:x,i:i}}).filter(function(o){return!f||o.x.cls===f}).sort(function(a,b){return CLASSES.indexOf(a.x.cls)-CLASSES.indexOf(b.x.cls)||a.x.roll-b.x.roll});
       $("#s_cnt").textContent="মোট "+bn(l.length)+" জন";
-      $("#sRows").innerHTML=l.length?l.map(function(o){return "<tr><td>"+bn(o.x.roll)+"</td><td>"+esc(o.x.name)+"</td><td>"+esc(o.x.cls)+"</td><td>"+esc(o.x.guardian||"—")+'</td><td><button class="btn line" style="padding:2px 12px" data-a="e" data-i="'+o.i+'" type="button">সম্পাদনা</button> <button class="btn line" style="padding:2px 12px" data-a="d" data-i="'+o.i+'" type="button">মুছুন</button></td></tr>'}).join(""):'<tr><td colspan="5" class="muted">কোনো ছাত্রী নেই।</td></tr>'}
+      $("#sRows").innerHTML=l.length?l.map(function(o){return "<tr><td>"+bn(o.x.roll)+"</td><td>"+esc(o.x.name)+"</td><td>"+esc(o.x.cls)+"</td><td>"+esc(bn(o.x.guardian||"—"))+"</td><td>"+esc(bn(o.x.whatsapp||"—"))+'</td><td><button class="btn line sm" data-a="e" data-i="'+o.i+'" type="button">সম্পাদনা</button> <button class="btn line sm" data-a="d" data-i="'+o.i+'" type="button">মুছুন</button></td></tr>'}).join(""):'<tr><td colspan="6" class="muted">কোনো ছাত্রী নেই।</td></tr>'}
     function sRes(m,err){$("#sMsg").innerHTML=m?'<div class="msg'+(err?" err":"")+'">'+m+"</div>":""}
     function sReset(){ed=-1;$("#sForm").reset();$("#s_btn").textContent="যোগ করুন";$("#s_x").hidden=true}
     function dup(c,r,skip){return STU.some(function(x,i){return x.cls===c&&x.roll===r&&i!==skip})}
     function syncRes(oc,or,nc,nr,newName){
+      if(userRole!=="admin") return Promise.resolve();
       var tasks=[];
       EXAMS.forEach(function(e){
         var k=rkey(e,oc,or);
@@ -643,7 +871,7 @@ function adminView(){
     $("#sForm").addEventListener("submit",function(e){e.preventDefault();var c=$("#s_c").value,r=parseInt(en($("#s_r").value),10);
       if(!(r>0)){sRes("রোল নম্বর সংখ্যায় লিখুন।",1);return}
       if(dup(c,r,ed)){sRes("এই শ্রেণিতে রোল "+bn(r)+" আগে থেকেই আছে।",1);return}
-      var o={cls:c,roll:r,name:$("#s_n").value.trim(),guardian:en($("#s_p").value).trim()};
+      var o={cls:c,roll:r,name:$("#s_n").value.trim(),guardian:en($("#s_p").value).trim(),whatsapp:en($("#s_w").value).trim()};
       if(ed>=0){
         var old=STU[ed];o.id=old.id;
         db.collection("students").doc(o.id).set(o).then(function(){
@@ -662,7 +890,7 @@ function adminView(){
     $("#s_bb").addEventListener("click",function(){var c=$("#s_c").value,ok=0,bad=[],added=[];
       $("#s_bulk").value.split(/\n/).forEach(function(line,idx){if(!line.trim())return;var p=line.split(/\t|,|،/).map(function(x){return x.trim()});var r=parseInt(en(p[0]),10);
         if(!(r>0)||!p[1]||dup(c,r,-1)||added.some(function(a){return a.roll===r})){bad.push(line.trim());return}
-        added.push({id:"s"+Date.now()+"_"+idx,cls:c,roll:r,name:p[1],guardian:en(p[2]||"")});ok++;
+        added.push({id:"s"+Date.now()+"_"+idx,cls:c,roll:r,name:p[1],guardian:en(p[2]||""),whatsapp:en(p[3]||"")});ok++;
       });
       Promise.all(added.map(function(o){return db.collection("students").doc(o.id).set(o)})).then(function(){
         STU=STU.concat(added);sList();if(ok)$("#s_bulk").value="";
@@ -670,17 +898,19 @@ function adminView(){
       }).catch(function(err){sRes(esc(err.message),1)});
     });
     $("#sRows").addEventListener("click",function(e){var bt=e.target.closest("button");if(!bt)return;var i=+bt.dataset.i;
-      if(bt.dataset.a==="e"){var x=STU[i];ed=i;$("#s_n").value=x.name;$("#s_c").value=x.cls;$("#s_r").value=x.roll;$("#s_p").value=x.guardian||"";$("#s_btn").textContent="সংরক্ষণ";$("#s_x").hidden=false;$("#s_n").focus();sRes("")}
+      if(bt.dataset.a==="e"){var x=STU[i];ed=i;$("#s_n").value=x.name;$("#s_c").value=x.cls;$("#s_r").value=x.roll;$("#s_p").value=x.guardian||"";$("#s_w").value=x.whatsapp||"";$("#s_btn").textContent="সংরক্ষণ";$("#s_x").hidden=false;$("#s_n").focus();sRes("")}
       else if(bt.dataset.sure){
         var d=STU[i],tasks=[db.collection("students").doc(d.id).delete()];
-        EXAMS.forEach(function(ex){delete RES[rkey(ex,d.cls,d.roll)];tasks.push(db.collection("results").doc(resDocId(ex,d.cls,d.roll)).delete())});
+        if(userRole==="admin"){
+          EXAMS.forEach(function(ex){delete RES[rkey(ex,d.cls,d.roll)];tasks.push(db.collection("results").doc(resDocId(ex,d.cls,d.roll)).delete())});
+        }
         Promise.all(tasks).then(function(){STU.splice(i,1);sReset();sList();sRes("মুছে ফেলা হয়েছে।")}).catch(function(err){sRes(esc(err.message),1)});
       }
       else{bt.dataset.sure="1";bt.textContent="নিশ্চিত মুছুন"}
     });
   }
 
-  if(tab==="rs"){
+  if(tab==="rs" && userRole==="admin"){
     b.innerHTML='<div class="card"><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end"><div><label for="x_e">পরীক্ষা</label><select id="x_e">'+EXAMS.map(function(x){return "<option>"+esc(x)+"</option>"}).join("")+'</select></div><div><label for="x_c">শ্রেণি</label><select id="x_c">'+opts+'</select></div></div>'+
     '<div style="margin-top:12px"><label for="x_s">এই জামাতের কিতাব ও পূর্ণমান (কিতাবের নাম:পূর্ণমান, কমা দিয়ে লিখুন)</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="x_s" style="flex:1;min-width:220px"><button class="btn line" id="x_sb" type="button">কিতাব সংরক্ষণ</button></div></div><div id="xMsg" aria-live="polite"></div></div>'+
     '<div class="card tbl" style="margin-top:14px"><table id="xT"></table></div><div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="x_save" type="button">নম্বর সংরক্ষণ</button><button class="btn brass" id="x_pub" type="button"></button><span id="x_st"></span></div>';
@@ -718,10 +948,10 @@ function adminView(){
     });
   }
 
-  if(tab==="nt"){
+  if(tab==="nt" && userRole==="admin"){
     b.innerHTML='<form class="f card" id="nForm"><div class="full"><label for="n_t">শিরোনাম *</label><input id="n_t" required></div><div class="full"><label for="n_b">নোটিশের লেখা *</label><textarea id="n_b" required></textarea></div><div><label for="n_to">কাদের জন্য</label><select id="n_to"><option>সব শ্রেণি</option>'+opts+'</select></div><div style="align-self:end"><button class="btn" type="submit">প্রকাশ করুন</button></div></form><div id="nOut"></div><div style="margin-top:18px" id="nList"></div>';
     function drawN(){
-      $("#nList").innerHTML=notices.map(function(n,i){return '<div class="note-item" style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><b>'+esc(n.t)+'</b><span class="tag">'+esc(n.to)+'</span><br><time>'+esc(n.d)+'</time><div>'+esc(n.b)+'</div></div><button class="btn line" data-del="'+i+'" type="button" style="padding:4px 12px">মুছুন</button></div>'}).join("");
+      $("#nList").innerHTML=notices.map(function(n,i){return '<div class="note-item" style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><b>'+esc(n.t)+'</b><span class="tag">'+esc(n.to)+'</span><br><time>'+esc(n.d)+'</time><div>'+esc(n.b)+'</div></div><button class="btn line sm" data-del="'+i+'" type="button">মুছুন</button></div>'}).join("");
     }
     drawN();
     $("#nForm").addEventListener("submit",function(e){e.preventDefault();
@@ -739,10 +969,10 @@ function adminView(){
     });
   }
 
-  if(tab==="tc"){
-    b.innerHTML='<form class="f card" id="tForm"><div><label for="t_n">নাম *</label><input id="t_n" required></div><div><label for="t_g">শিক্ষিকা না শিক্ষক</label><select id="t_g"><option>শিক্ষিকা</option><option>শিক্ষক</option></select></div><div><label for="t_r">পদবি</label><input id="t_r" placeholder="যেমন: সিনিয়র মুআল্লিমা"></div><div><label for="t_s">বিষয়</label><input id="t_s" placeholder="যেমন: হাদীস"></div><div class="full"><button class="btn" type="submit" id="t_btn">যোগ করুন</button> <button class="btn line" type="button" id="t_x" hidden>বাতিল</button></div></form><div class="card tbl" style="margin-top:16px"><table><thead><tr><th>নাম</th><th>ধরন</th><th>পদবি</th><th></th></tr></thead><tbody id="tRows"></tbody></table></div>';
+  if(tab==="tc" && userRole==="admin"){
+    b.innerHTML='<form class="f card" id="tForm"><div><label for="t_n">নাম *</label><input id="t_n" required></div><div><label for="t_g">শিক্ষিকা না শিক্ষক</label><select id="t_g"><option>শিক্ষক</option><option>শিক্ষিকা</option></select></div><div><label for="t_r">পদবি</label><input id="t_r" placeholder="যেমন: সিনিয়র মুহাদ্দিস"></div><div><label for="t_s">বিষয়</label><input id="t_s" placeholder="যেমন: হাদীস"></div><div class="full"><button class="btn" type="submit" id="t_btn">যোগ করুন</button> <button class="btn line" type="button" id="t_x" hidden>বাতিল</button></div></form><div class="card tbl" style="margin-top:16px"><table><thead><tr><th>নাম</th><th>ধরন</th><th>পদবি</th><th></th></tr></thead><tbody id="tRows"></tbody></table></div>';
     var ed=-1;
-    function rowsT(){$("#tRows").innerHTML=teach.map(function(t,i){return "<tr><td>"+(t.n?esc(t.n):'<span class="muted">নাম যোগ হবে</span>')+"</td><td>"+esc(t.g)+"</td><td>"+esc(t.r)+(t.s?" · "+esc(t.s):"")+'</td><td><button class="btn line" style="padding:2px 12px" data-a="e" data-i="'+i+'" type="button">সম্পাদনা</button> <button class="btn line" style="padding:2px 12px" data-a="d" data-i="'+i+'" type="button">মুছুন</button></td></tr>'}).join("")}
+    function rowsT(){$("#tRows").innerHTML=teach.map(function(t,i){return "<tr><td>"+(t.n?esc(t.n):'<span class="muted">নাম যোগ হবে</span>')+"</td><td>"+esc(t.g)+"</td><td>"+esc(t.r)+(t.s?" · "+esc(t.s):"")+'</td><td><button class="btn line sm" data-a="e" data-i="'+i+'" type="button">সম্পাদনা</button> <button class="btn line sm" data-a="d" data-i="'+i+'" type="button">মুছুন</button></td></tr>'}).join("")}
     rowsT();
     function reset(){ed=-1;$("#tForm").reset();$("#t_btn").textContent="যোগ করুন";$("#t_x").hidden=true}
     $("#tForm").addEventListener("submit",function(e){e.preventDefault();var o={g:$("#t_g").value,n:$("#t_n").value.trim(),r:$("#t_r").value.trim()||"পদবি যোগ হবে",s:$("#t_s").value.trim()};
@@ -756,7 +986,7 @@ function adminView(){
     });
   }
 
-  if(tab==="ap"){
+  if(tab==="ap" && userRole==="admin"){
     b.innerHTML='<div class="card tbl"><table id="apTbl"><thead><tr><th>নম্বর</th><th>নাম</th><th>শ্রেণি</th><th>মোবাইল</th><th>অবস্থা</th></tr></thead><tbody>'+
     (apps.length?apps.map(function(a,i){return "<tr><td>"+esc(a.no)+"</td><td>"+esc(a.name)+"</td><td>"+esc(a.cls)+"</td><td>"+esc(bn(a.phone))+'</td><td><select data-i="'+i+'" aria-label="অবস্থা">'+["অপেক্ষমাণ","গৃহীত","বাতিল"].map(function(s){return "<option"+(s===a.st?" selected":"")+">"+s+"</option>"}).join("")+"</select></td></tr>"}).join(""):'<tr><td colspan="5" class="muted">কোনো আবেদন আসেনি।</td></tr>')+"</tbody></table></div>";
     $("#apTbl").addEventListener("change",function(e){var s=e.target.closest("select[data-i]");if(!s)return;
@@ -768,16 +998,19 @@ function adminView(){
     });
   }
 
-  if(tab==="ms"){
-    b.innerHTML=msgs.length?msgs.map(function(m){return '<div class="note-item"><b>'+esc(m.n)+'</b><span class="tag">'+esc(m.to)+'</span> '+esc(bn(m.p))+'<br><time>'+esc(m.d)+(m.stu?" · "+esc(m.stu):"")+"</time><div>"+esc(m.m)+"</div></div>"}).join(""):'<div class="card muted">এখনো কোনো বার্তা আসেনি।</div>';
+  if(tab==="ms" && userRole==="admin"){
+    b.innerHTML=msgs.length?msgs.map(function(m){
+      var cLink=telUrl(m.p),wLink=waUrl(m.p,"আসসালামু আলাইকুম, "+SITE.siteName+" থেকে আপনার বার্তার ("+m.m.slice(0,40)+") বিষয়ে যোগাযোগ করছি।");
+      return '<div class="note-item"><b>'+esc(m.n)+'</b><span class="tag">'+esc(m.to)+'</span> '+esc(bn(m.p))+'<br><time>'+esc(m.d)+(m.stu?" · "+esc(m.stu):"")+'</time><div style="margin:6px 0 10px">'+esc(m.m)+'</div><div class="btns">'+(cLink?'<a class="btn sm line" href="'+cLink+'">কল করুন</a>':'')+(wLink?'<a class="btn sm wa" href="'+wLink+'" target="_blank" rel="noopener">হোয়াটসঅ্যাপে উত্তর দিন</a>':'')+'</div></div>';
+    }).join(""):'<div class="card muted">এখনো কোনো বার্তা আসেনি।</div>';
   }
 
-  if(tab==="dn"){
+  if(tab==="dn" && userRole==="admin"){
     b.innerHTML='<div class="card tbl"><table><thead><tr><th>তারিখ</th><th>খাত</th><th>পরিমাণ</th><th>দাতা</th><th>মোবাইল</th><th>TrxID</th></tr></thead><tbody>'+
     (donations.length?donations.map(function(d){return "<tr><td>"+esc(d.d)+"</td><td>"+esc(d.fund)+"</td><td>"+esc(bn(d.amt))+"</td><td>"+esc(d.name)+"</td><td>"+esc(bn(d.phone))+"</td><td><code>"+esc(d.trx)+"</code></td></tr>"}).join(""):'<tr><td colspan="6" class="muted">এখনো কোনো দানের তথ্য জমা হয়নি।</td></tr>')+"</tbody></table></div>";
   }
 
-  if(tab==="stng"){
+  if(tab==="stng" && userRole==="admin"){
     function val(k){return esc(SITE[k]||"").replace(/"/g,"&quot;")}
     b.innerHTML='<form class="f card" id="siteForm">'+
     '<div class="st-sec" style="margin-top:0;padding-top:0;border:0"><h3>প্রতিষ্ঠানের মূল তথ্য</h3></div>'+
@@ -886,17 +1119,38 @@ function adminView(){
 auth.onAuthStateChanged(function(user){
   currentUser=user;
   var navAdm=$("#navAdmin");
-  if(navAdm)navAdm.hidden=!user;
-  if(user){
-    var host=$("#adminHost");
-    if(host)host.innerHTML='<div class="msg">ডাটাবেস থেকে তথ্য লোড হচ্ছে...</div>';
+  if(!user){
+    userRole="";staffProfile=null;
+    if(navAdm)navAdm.hidden=true;
+    renderAdminShell();
+    return;
+  }
+
+  var host=$("#adminHost");
+  if(host)host.innerHTML='<div class="msg">যাচাই ও ডাটাবেস থেকে তথ্য লোড হচ্ছে...</div>';
+
+  if(isSuperAdmin(user)){
+    userRole="admin";staffProfile=null;authDeniedMsg="";
+    if(navAdm)navAdm.hidden=false;
     loadAdminFirebaseData().then(renderAdminShell).catch(function(err){
-      if(host)host.innerHTML='<div class="msg err"><b>ডাটাবেস সংযোগে সমস্যা হয়েছে:</b> '+esc(err.message)+'<br><span class="small">Firebase Console-এ Firestore Database তৈরি করা এবং Security Rules পাবলিশ করা আছে কিনা যাচাই করুন।</span></div><div style="margin-top:12px;display:flex;gap:10px"><button class="btn" type="button" id="retryLoad">আবার চেষ্টা করুন</button><button class="btn line" type="button" id="errLogout">লগআউট</button></div>';
+      if(host)host.innerHTML='<div class="msg err"><b>ডাটাবেস সংযোগে সমস্যা হয়েছে:</b> '+esc(err.message)+'</div><div style="margin-top:12px;display:flex;gap:10px"><button class="btn" type="button" id="retryLoad">আবার চেষ্টা করুন</button><button class="btn line" type="button" id="errLogout">লগআউট</button></div>';
       if($("#retryLoad"))$("#retryLoad").addEventListener("click",function(){loadAdminFirebaseData().then(renderAdminShell)});
       if($("#errLogout"))$("#errLogout").addEventListener("click",function(){auth.signOut()});
     });
   }else{
-    renderAdminShell();
+    db.collection("attendance_staff").doc(user.uid).get().then(function(doc){
+      if(doc.exists && doc.data() && doc.data().active===true){
+        userRole="teacher";staffProfile=doc.data();authDeniedMsg="";
+        if(navAdm)navAdm.hidden=false;
+        return loadTeacherFirebaseData().then(renderAdminShell);
+      }else{
+        authDeniedMsg="এই কোডটির অ্যাক্সেস বর্তমানে বন্ধ করা হয়েছে অথবা এটি অনুমোদিত নয়।";
+        return auth.signOut();
+      }
+    }).catch(function(err){
+      authDeniedMsg="অ্যাক্সেস যাচাই করতে সমস্যা হয়েছে: "+err.message;
+      auth.signOut();
+    });
   }
 });
 
